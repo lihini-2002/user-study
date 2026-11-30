@@ -15,9 +15,9 @@ Dataset: 50 participants, 2329 warning sets on study sites, 135 suggestion reque
 
 | group                                  |   n | agree_explanations_helped   | agree_enough_choice_over_suggestions   |
 |:---------------------------------------|----:|:----------------------------|:---------------------------------------|
-| Never requested a suggestion           |  13 | 10/12 (83.3%)               | 10/13 (76.9%)                          |
+| Never requested a suggestion           |  13 | 11/13 (84.6%)               | 10/13 (76.9%)                          |
 | Requested, never opened an explanation |  12 | 12/12 (100.0%)              |                                        |
-| Opened an explanation at least once    |  25 | 23/24 (95.8%)               |                                        |
+| Opened an explanation at least once    |  25 | 23/25 (92.0%)               |                                        |
 
 Participants who never saw a suggestion panel still endorse items about it, so experience items are reported with a requester-only check.
 
@@ -128,8 +128,8 @@ Needed = the task as worded cannot be completed as intended once the information
 | comparison                           |   pairs |   first_higher |   equal |   first_lower |   wilcoxon_p |   holm_p |
 |:-------------------------------------|--------:|---------------:|--------:|--------------:|-------------:|---------:|
 | Reading text vs text sent to backend |      50 |             26 |      22 |             2 |        0.000 |    0.000 |
-| Reading text vs website details sent |      49 |             24 |      20 |             5 |        0.000 |    0.000 |
-| Text sent vs website details sent    |      49 |              9 |      31 |             9 |        0.406 |    0.406 |
+| Reading text vs website details sent |      50 |             24 |      20 |             6 |        0.000 |    0.001 |
+| Text sent vs website details sent    |      50 |              9 |      31 |            10 |        0.244 |    0.244 |
 
 ## RQ3: necessity, expectations and transmission before disclosure
 
@@ -138,7 +138,7 @@ Needed = the task as worded cannot be completed as intended once the information
 | Agree access is necessary                                          | 43/50 (86.0%) |
 | ... of whom uncomfortable with text sent to backend                | 15/43 (34.9%) |
 | ... of whom not comfortable (uncomfortable or neutral)             | 24/43 (55.8%) |
-| ... of whom would take fewer features for less access              | 19/42 (45.2%) |
+| ... of whom would take fewer features for less access              | 20/43 (46.5%) |
 | Expected mostly local processing                                   | 40/50 (80.0%) |
 | Expected local and did not expect external processing              | 24/50 (48.0%) |
 | Requesters (sent text to backend before the disclosure)            | 37            |
@@ -152,45 +152,45 @@ Needed = the task as worded cannot be completed as intended once the information
 
 | scale                    |   items |   cronbach_alpha |   mean |    sd |
 |:-------------------------|--------:|-----------------:|-------:|------:|
-| Data-practice comfort    |       6 |            0.894 |  3.488 | 0.775 |
-| Self-rated understanding |       5 |            0.792 |  4.324 | 0.546 |
+| Data-practice comfort    |       6 |            0.891 |  3.490 | 0.775 |
+| Self-rated understanding |       5 |            0.811 |  4.324 | 0.527 |
 | Burden                   |       2 |            0.678 |  2.280 | 0.803 |
 | Experienced control      |       2 |            0.848 |  4.290 | 0.655 |
-| Adoption intent          |       3 |            0.838 |  3.520 | 0.844 |
+| Adoption intent          |       3 |            0.857 |  3.527 | 0.825 |
 | Baseline privacy concern |       3 |            0.824 |  4.153 | 0.713 |
 
 ## RQ4: what goes with adoption intent (Spearman, bootstrap 95% intervals)
 
 | construct                           |   n |   rho_with_adoption_scale |   ci_low |   ci_high |   rho_with_willingness_item |   item_ci_low |   item_ci_high |   item_n |
 |:------------------------------------|----:|--------------------------:|---------:|----------:|----------------------------:|--------------:|---------------:|---------:|
-| Data-practice comfort               |  50 |                     0.710 |    0.520 |     0.839 |                       0.653 |         0.445 |          0.802 |       49 |
-| Self-rated understanding            |  50 |                     0.422 |    0.196 |     0.611 |                       0.340 |         0.088 |          0.561 |       49 |
-| Burden                              |  50 |                    -0.394 |   -0.624 |    -0.115 |                      -0.317 |        -0.546 |         -0.041 |       49 |
-| Experienced control                 |  50 |                     0.080 |   -0.217 |     0.358 |                       0.047 |        -0.261 |          0.351 |       49 |
-| Baseline privacy concern            |  50 |                     0.016 |   -0.305 |     0.333 |                       0.139 |        -0.173 |          0.425 |       49 |
-| Item: comfort, text sent to backend |  50 |                     0.603 |    0.376 |     0.773 |                       0.600 |         0.400 |          0.753 |       49 |
-| Item: comfort, tool reads text      |  50 |                     0.549 |    0.317 |     0.731 |                       0.501 |         0.237 |          0.720 |       49 |
-| Item: interrupted more than liked   |  50 |                    -0.474 |   -0.669 |    -0.234 |                      -0.426 |        -0.640 |         -0.173 |       49 |
-| Item: too much effort               |  50 |                    -0.267 |   -0.537 |     0.047 |                      -0.165 |        -0.440 |          0.130 |       49 |
-| Item: understood the risk score     |  50 |                     0.428 |    0.200 |     0.618 |                       0.391 |         0.129 |          0.607 |       49 |
+| Data-practice comfort               |  50 |                     0.710 |    0.520 |     0.839 |                       0.668 |         0.462 |          0.813 |       50 |
+| Self-rated understanding            |  50 |                     0.411 |    0.181 |     0.602 |                       0.331 |         0.068 |          0.551 |       50 |
+| Burden                              |  50 |                    -0.394 |   -0.623 |    -0.113 |                      -0.347 |        -0.575 |         -0.082 |       50 |
+| Experienced control                 |  50 |                     0.080 |   -0.223 |     0.360 |                       0.083 |        -0.215 |          0.384 |       50 |
+| Baseline privacy concern            |  50 |                     0.016 |   -0.307 |     0.329 |                       0.092 |        -0.212 |          0.391 |       50 |
+| Item: comfort, text sent to backend |  50 |                     0.603 |    0.377 |     0.774 |                       0.617 |         0.421 |          0.767 |       50 |
+| Item: comfort, tool reads text      |  50 |                     0.549 |    0.313 |     0.732 |                       0.524 |         0.264 |          0.733 |       50 |
+| Item: interrupted more than liked   |  50 |                    -0.474 |   -0.668 |    -0.233 |                      -0.452 |        -0.656 |         -0.204 |       50 |
+| Item: too much effort               |  50 |                    -0.267 |   -0.540 |     0.043 |                      -0.198 |        -0.470 |          0.095 |       50 |
+| Item: understood the risk score     |  50 |                     0.428 |    0.202 |     0.618 |                       0.387 |         0.127 |          0.602 |       50 |
 
 ## RQ4: adoption intent regressed on all five constructs
 
 | predictor                |   std_beta |   ci_low |   ci_high |   leave_one_out_min |   leave_one_out_max |
 |:-------------------------|-----------:|---------:|----------:|--------------------:|--------------------:|
-| Data-practice comfort    |      0.706 |    0.495 |     0.882 |               0.653 |               0.757 |
-| Self-rated understanding |      0.117 |   -0.053 |     0.301 |               0.083 |               0.145 |
-| Burden                   |     -0.239 |   -0.493 |    -0.014 |              -0.296 |              -0.177 |
-| Experienced control      |     -0.207 |   -0.410 |    -0.009 |              -0.242 |              -0.163 |
-| Baseline privacy concern |      0.085 |   -0.127 |     0.297 |               0.042 |               0.134 |
+| Data-practice comfort    |      0.700 |    0.491 |     0.886 |               0.653 |               0.755 |
+| Self-rated understanding |      0.121 |   -0.054 |     0.306 |               0.084 |               0.149 |
+| Burden                   |     -0.237 |   -0.494 |    -0.011 |              -0.291 |              -0.172 |
+| Experienced control      |     -0.217 |   -0.418 |    -0.011 |              -0.252 |              -0.171 |
+| Baseline privacy concern |      0.088 |   -0.126 |     0.299 |               0.045 |               0.140 |
 
-Ordinary least squares on standardised scale scores, n = 50, R2 = 0.63. Intervals are bootstrap percentile intervals.
+Ordinary least squares on standardised scale scores, n = 50, R2 = 0.62. Intervals are bootstrap percentile intervals.
 
 ## RQ4: willingness by comfort with text sent to the backend
 
 | comfort_text_sent_to_backend   |   Unwilling |   Neutral |   Willing |
 |:-------------------------------|------------:|----------:|----------:|
-| Uncomfortable                  |           6 |         5 |         6 |
+| Uncomfortable                  |           7 |         5 |         6 |
 | Neutral                        |           5 |         0 |         7 |
 | Comfortable                    |           0 |         1 |        19 |
 
@@ -198,17 +198,17 @@ Ordinary least squares on standardised scale scores, n = 50, R2 = 0.63. Interval
 
 | group            |   n | score_item_correct   | comfortable_reading   | comfortable_backend   | expected_local   | willing       | want_recommend_i_decide   |   rho_data_comfort_adoption |
 |:-----------------|----:|:---------------------|:----------------------|:----------------------|:-----------------|:--------------|:--------------------------|----------------------------:|
-| All participants |  50 | 40/50 (80.0%)        | 37/50 (74.0%)         | 20/50 (40.0%)         | 40/50 (80.0%)    | 32/49 (65.3%) | 47/50 (94.0%)             |                       0.710 |
+| All participants |  50 | 40/50 (80.0%)        | 37/50 (74.0%)         | 20/50 (40.0%)         | 40/50 (80.0%)    | 32/50 (64.0%) | 47/50 (94.0%)             |                       0.710 |
 | Requesters only  |  37 | 32/37 (86.5%)        | 26/37 (70.3%)         | 14/37 (37.8%)         | 29/37 (78.4%)    | 22/37 (59.5%) | 34/37 (91.9%)             |                       0.657 |
-| Never requested  |  13 | 8/13 (61.5%)         | 11/13 (84.6%)         | 6/13 (46.2%)          | 11/13 (84.6%)    | 10/12 (83.3%) | 13/13 (100.0%)            |                       0.857 |
+| Never requested  |  13 | 8/13 (61.5%)         | 11/13 (84.6%)         | 6/13 (46.2%)          | 11/13 (84.6%)    | 10/13 (76.9%) | 13/13 (100.0%)            |                       0.857 |
 
 ## Planned tests (Spearman, bootstrap 95% interval, permutation p, Holm-adjusted)
 
 | planned_association                                                      |   n |   spearman_rho |   ci_low |   ci_high |   permutation_p |   holm_p |
 |:-------------------------------------------------------------------------|----:|---------------:|---------:|----------:|----------------:|---------:|
-| Context item correct with self-rated understanding of context dependence |  50 |          0.268 |    0.089 |     0.461 |           0.088 |    0.176 |
-| Overall comfort with data practices with willingness to use              |  49 |          0.684 |    0.487 |     0.835 |           0.000 |    0.000 |
-| Perceived effort with willingness to use                                 |  49 |         -0.165 |   -0.434 |     0.133 |           0.256 |    0.256 |
+| Context item correct with self-rated understanding of context dependence |  50 |          0.268 |    0.087 |     0.461 |           0.092 |    0.183 |
+| Overall comfort with data practices with willingness to use              |  50 |          0.697 |    0.505 |     0.843 |           0.000 |    0.000 |
+| Perceived effort with willingness to use                                 |  50 |         -0.198 |   -0.468 |     0.095 |           0.163 |    0.183 |
 
 ## Survey items: responses in the top two, middle and bottom two of five options
 
@@ -221,24 +221,24 @@ Ordinary least squares on standardised scale scores, n = 50, R2 = 0.63. Interval
 | Understood why advice differs across websites       | u_ctx        |  50 |        48 |        1 |            1 |        96.000 |
 | Understood the risk score                           | u_score      |  50 |        37 |       10 |            3 |        74.000 |
 | Advice easy to understand                           | u_easy       |  50 |        46 |        2 |            2 |        92.000 |
-| Explanations helped                                 | u_expl       |  48 |        45 |        3 |            0 |        93.800 |
+| Explanations helped                                 | u_expl       |  50 |        46 |        4 |            0 |        92.000 |
 | Expected: reads typed text                          | e_read       |  50 |        47 |        1 |            2 |        94.000 |
 | Expected: mostly local processing                   | e_local      |  50 |        40 |        5 |            5 |        80.000 |
 | Expected: sends information to external servers     | e_ext        |  50 |        19 |       14 |           17 |        38.000 |
 | Comfortable: reading text                           | cf_read      |  50 |        37 |        7 |            6 |        74.000 |
 | Comfortable: text sent to backend                   | cf_backend   |  50 |        20 |       12 |           18 |        40.000 |
-| Comfortable: website details and categories sent    | cf_meta      |  49 |        24 |        6 |           19 |        49.000 |
+| Comfortable: website details and categories sent    | cf_meta      |  50 |        25 |        6 |           19 |        50.000 |
 | Comfortable overall with data practices             | cf_overall   |  50 |        30 |       13 |            7 |        60.000 |
 | Access is necessary                                 | a_necessary  |  50 |        43 |        4 |            3 |        86.000 |
 | Access is reasonable                                | a_reasonable |  50 |        30 |       14 |            6 |        60.000 |
 | Accesses more than expected                         | a_more       |  50 |        19 |       19 |           12 |        38.000 |
-| Prefer fewer features for less access               | a_fewer      |  49 |        25 |       13 |           11 |        51.000 |
+| Prefer fewer features for less access               | a_fewer      |  50 |        26 |       13 |           11 |        52.000 |
 | Interrupted more than liked                         | b_interrupt  |  50 |         7 |        9 |           34 |        14.000 |
 | Too much effort                                     | b_effort     |  50 |         8 |        6 |           36 |        16.000 |
 | Number of warnings manageable                       | b_manage     |  50 |        43 |        5 |            2 |        86.000 |
 | Protects privacy without preventing tasks           | b_compat     |  50 |        38 |        9 |            3 |        76.000 |
 | Risk level influenced following advice              | b_riskinfl   |  50 |        35 |       13 |            2 |        70.000 |
-| Willing to use                                      | w_use        |  49 |        32 |        6 |           11 |        65.300 |
+| Willing to use                                      | w_use        |  50 |        32 |        6 |           12 |        64.000 |
 | Benefit justifies use                               | w_benefit    |  50 |        30 |       13 |            7 |        60.000 |
 | Fits how I browse                                   | w_fit        |  50 |        35 |        8 |            7 |        70.000 |
 | Could easily override                               | ct_override  |  50 |        47 |        3 |            0 |        94.000 |
