@@ -8,7 +8,7 @@ Anonymous artifact for review. It contains the study materials, the replacement 
 | --- | --- |
 | `materials/` | The full survey instrument, including the three persona and task scripts, the guide shown before the tasks, and the disclosure text. |
 | `coding/` | Codebook, practice items, blank sheet and the two annotators' sheets for the replacement coding. |
-| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (Figures 2 to 6), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
+| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (Figures 4 to 7), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
 | `results/` | `RESULTS.md` (readable summary), `tables/` (one CSV per analysis), `figures/` (PDF and PNG). |
 
 ## What is not included, and why
@@ -20,14 +20,16 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Paper | File in `results/tables/` |
 | --- | --- |
 | Section 4.4, sample description | `sample.csv`, `survey_items.csv` (baseline concern items) |
-| Table 3, RQ1 | `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
-| Figure 3, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
-| Figure 4, stated and enacted control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
-| Replacement coding and acceptance by utility label | `rq2_annotation_agreement.csv`, `rq2_replacement_rules.csv`, `rq2_acceptance_by_utility.csv` |
-| Figure 5 and RQ3 | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
-| Planned tests | `planned_tests.csv` |
-| Figure 6 and RQ4 | `rq4_scale_reliability.csv`, `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
-| Appendix B.1, requesters and non-requesters | `appendix_survey_by_group.csv` |
+| Table 5, replacement rules and annotator labels | `rq2_replacement_rules.csv`, `rq2_annotation_agreement.csv` |
+| Table 6, scales | `rq4_scale_reliability.csv` |
+| Table 7 and Section 5.1 (RQ1) | `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
+| Figure 4, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
+| Figure 5, stated and logged control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
+| Table 8, acceptance by utility label | `rq2_acceptance_by_utility.csv` |
+| Figure 6 and Section 5.3 (RQ3) | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
+| Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
+| Figure 7 and Section 5.4 (RQ4) | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
+| Table 9 and Section 5.5, requesters and non-requesters | `appendix_survey_by_group.csv` |
 
 ## Running the code (with access to the data)
 

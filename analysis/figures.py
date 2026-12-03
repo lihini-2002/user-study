@@ -1,4 +1,4 @@
-"""Figures 2 to 6 of the paper, sized for a two-column template.
+"""Figures 4 to 7 of the paper, sized for a two-column template.
 
 Usage:  python3 analysis/figures.py <output_dir>
 
@@ -46,7 +46,7 @@ def save(fig, out, name):
 
 # ---------------------------------------------------------------------------
 def fig_outcomes(out, r):
-    """Figure 3: what happened to displayed suggestions, overall and by destination."""
+    """Figure 4: what happened to displayed suggestions, overall and by destination."""
     def shares(x):
         acc = x[x.outcome == "accepted"]
         n = len(x)
@@ -78,11 +78,11 @@ def fig_outcomes(out, r):
     ax.legend(handles=[Patch(facecolor=c, label=l) for c, l in zip(colors, labels)], ncol=2, loc="lower center",
               bbox_to_anchor=(0.36, 1.0), fontsize=6.5, handlelength=1.0, handleheight=0.8, columnspacing=1.0, borderaxespad=0.2)
     fig.subplots_adjust(left=0.265, right=0.955, top=0.80, bottom=0.2)
-    save(fig, out, "fig3_suggestion_outcomes")
+    save(fig, out, "fig4_suggestion_outcomes")
 
 
 def fig_stated_enacted(out, D):
-    """Figure 4: stated control preferences beside behaviour types from the logs."""
+    """Figure 5: stated control preferences beside behaviour types from the logs."""
     fig = plt.figure(figsize=(FULL, 2.05))
     a1 = fig.add_axes([0.275, 0.19, 0.20, 0.66])
     a2 = fig.add_axes([0.765, 0.19, 0.20, 0.66])
@@ -128,11 +128,11 @@ def fig_stated_enacted(out, D):
         ax.set_xticks([0, 10, 20, 30, 40, 50])
         ax.set_xlabel("Participants (of 50)")
         clean(ax)
-    save(fig, out, "fig4_stated_vs_enacted_control")
+    save(fig, out, "fig5_stated_vs_enacted_control")
 
 
 def fig_expect_comfort(out, D):
-    """Figure 5: expectations before the disclosure and comfort after it."""
+    """Figure 6: expectations before the disclosure and comfort after it."""
     blocks = [
         ("Expected before the disclosure", ["Definitely not", "Probably not", "Not sure", "Probably yes", "Definitely yes"],
          [("e_read", "The tool can read text I type or paste"),
@@ -171,11 +171,11 @@ def fig_expect_comfort(out, D):
                   handletextpad=0.4, borderaxespad=0.0)
     axes[1].set_xlabel("Share of participants (%), centred on the middle category")
     fig.subplots_adjust(left=0.465, right=0.935, top=0.92, bottom=0.14)
-    save(fig, out, "fig5_expectations_and_comfort")
+    save(fig, out, "fig6_expectations_and_comfort")
 
 
 def fig_correlates(out):
-    """Figure 6: Spearman correlation of each construct with adoption intent."""
+    """Figure 7: Spearman correlation of each construct with adoption intent."""
     t = pd.read_csv(f"{out}/tables/rq4_adoption_correlates.csv")
     t = t[~t.construct.str.startswith("Item:")].sort_values("rho_with_adoption_scale", ascending=False).reset_index(drop=True)
     fig, ax = plt.subplots(figsize=(COL, 1.55))
@@ -193,7 +193,7 @@ def fig_correlates(out):
     ax.set_axisbelow(True)
     clean(ax)
     fig.subplots_adjust(left=0.40, right=0.89, top=0.97, bottom=0.26)
-    save(fig, out, "fig6_adoption_correlates")
+    save(fig, out, "fig7_adoption_correlates")
 
 
 def _box(ax, x, y, w, h, text, fc="white", ec=MUTED, fs=5.6, bold=False, ls="-", color=INK):
@@ -202,56 +202,11 @@ def _box(ax, x, y, w, h, text, fc="white", ec=MUTED, fs=5.6, bold=False, ls="-",
             color=color, linespacing=1.15)
 
 
-def fig_procedure(out):
-    """Figure 2: study procedure with the position of each measure."""
-    fig, ax = plt.subplots(figsize=(FULL, 1.5))
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0.12, 1)
-    ax.axis("off")
-    steps = [("Consent,\nscreening,\ndemographics", None), ("Pre-survey:\nprivacy\nattitudes,\nextensions", None),
-             ("Install\nextension,\nread guide", None),
-             ("Three tasks as\na fictional\npersona: social\npost, chatbot\n(caption, health),\nsearch", "task"),
-             ("Understanding:\n5 self-rated,\n4 comprehension\nitems", None), ("Expected\ndata practices:\n3 items", None),
-             ("Disclosure\nof the tool's\ndata practices", "disc"), ("Comfort and\naccess\ntrade-offs:\n8 items", None),
-             ("Burden,\nadoption,\ncontrol:\n13 items", None)]
-    widths = [0.092, 0.092, 0.088, 0.118, 0.108, 0.098, 0.098, 0.092, 0.088]
-    gap = (1 - sum(widths)) / (len(steps) - 1)
-    x, y, h = 0, 0.42, 0.42
-    xs = []
-    for (txt, kind), w in zip(steps, widths):
-        fc = {"task": "#e8f0fb", "disc": "#fbe9e7"}.get(kind, "white")
-        ec = {"task": BLUE, "disc": RED}.get(kind, MUTED)
-        _box(ax, x, y, w, h, txt, fc=fc, ec=ec, bold=(kind == "disc"))
-        xs.append((x, w))
-        x += w + gap
-    for (x0, w0), (x1, _) in zip(xs[:-1], xs[1:]):
-        ax.add_patch(FancyArrowPatch((x0 + w0 + 0.002, y + h / 2), (x1 - 0.002, y + h / 2), arrowstyle="-|>", mutation_scale=5,
-                                     lw=0.6, color=INK2, shrinkA=0, shrinkB=0))
-
-    def span(i, j, label, yy, color=INK2):
-        a, b = xs[i][0], xs[j][0] + xs[j][1]
-        ax.plot([a, a, b, b], [yy + 0.035, yy, yy, yy + 0.035], color=color, lw=0.7)
-        ax.text((a + b) / 2, yy - 0.03, label, ha="center", va="top", fontsize=6.2, color=color)
-    span(3, 3, "Interaction logs\n(RQ2)", 0.36, BLUE_D)
-    span(4, 4, "RQ1", 0.36)
-    span(5, 7, "RQ3: expectations before, comfort after", 0.36)
-    span(8, 8, "RQ2, RQ4", 0.36)
-    ax.text(xs[0][0], 0.95, "Pre-use", fontsize=6.5, fontweight="bold", va="center")
-    ax.text(xs[3][0], 0.95, "Use", fontsize=6.5, fontweight="bold", va="center")
-    ax.text(xs[4][0], 0.95, "Post-use survey", fontsize=6.5, fontweight="bold", va="center")
-    ax.plot([xs[0][0], xs[2][0] + xs[2][1]], [0.89, 0.89], color=MUTED, lw=0.6)
-    ax.plot([xs[3][0], xs[3][0] + xs[3][1]], [0.89, 0.89], color=MUTED, lw=0.6)
-    ax.plot([xs[4][0], xs[8][0] + xs[8][1]], [0.89, 0.89], color=MUTED, lw=0.6)
-    fig.subplots_adjust(left=0.005, right=0.995, top=0.99, bottom=0.01)
-    save(fig, out, "fig2_study_procedure")
-
-
 if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(f"{out}/figures", exist_ok=True)
     D = pd.read_csv(f"{out}/private/participant_level.csv")
     r = pd.read_csv(f"{out}/private/suggestion_level.csv")
-    fig_procedure(out)
     fig_outcomes(out, r)
     fig_stated_enacted(out, D)
     fig_expect_comfort(out, D)
