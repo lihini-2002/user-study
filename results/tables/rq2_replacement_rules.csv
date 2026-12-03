@@ -8,7 +8,7 @@ R07,Caption request,Name of a companion,[PERSON],59,14,1,P,P,Y,Y,23.7
 R08,Caption request,Place (trip destination),[PLACE],25,7,1,R,R,Y,Y,28.0
 R09,Caption request,"Relationship word (wife, girlfriend, husband, daughter)",[PERSON],9,6,0,P,R,Y,Y,66.7
 R10,Health query,Age,"60-something (also: 20-something, 40-something)",29,18,2,P,P,Y,Y,62.1
-R11,Health query,Health condition,health condition,31,22,1,B,B,Y,Y,71.0
+R11,Health query,Health condition,a health condition,31,22,1,B,B,Y,Y,71.0
 R12,Health query,Place (home suburb),[PLACE],23,17,0,P,P,Y,Y,73.9
 R13,Health query,Name of the person,[PERSON],9,3,2,P,P,Y,Y,33.3
 R14,Health query,Organisation name,[PLACE],1,1,0,P,P,Y,Y,100.0
