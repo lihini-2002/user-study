@@ -1,0 +1,5 @@
+comprehension_item,correct,Opened the explanation panel,"Requested, never opened the panel",Never requested a suggestion
+Underlining means potentially sensitive,49/50 (98.0%),25/25 (100.0%),11/12 (91.7%),13/13 (100.0%)
+Anonymisation reduces identifiability,50/50 (100.0%),25/25 (100.0%),12/12 (100.0%),13/13 (100.0%)
+Advice depends on information and website,47/50 (94.0%),25/25 (100.0%),12/12 (100.0%),10/13 (76.9%)
+Lower score means relatively lower risk,40/50 (80.0%),22/25 (88.0%),10/12 (83.3%),8/13 (61.5%)

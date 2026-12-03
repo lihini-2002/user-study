@@ -22,7 +22,7 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Section 4.4, sample description | `sample.csv`, `survey_items.csv` (baseline concern items) |
 | Table 5, replacement rules and annotator labels | `rq2_replacement_rules.csv`, `rq2_annotation_agreement.csv` |
 | Table 6, scales | `rq4_scale_reliability.csv` |
-| Table 7 and Section 5.1 (RQ1) | `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
+| Table 7 and Section 5.1 (RQ1) | `rq1_comprehension_by_exposure.csv`, `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
 | Figure 4, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
 | Figure 5, stated and logged control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
 | Table 8, acceptance by utility label | `rq2_acceptance_by_utility.csv` |

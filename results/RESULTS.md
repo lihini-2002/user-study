@@ -11,6 +11,17 @@ Dataset: 50 participants, 2329 warning sets on study sites, 135 suggestion reque
 | Advice depends on information and website | 47/50 (94.0%)  | 37/37 (100.0%)       | 10/13 (76.9%)            | 48/50 (96.0%)      |
 | Lower score means relatively lower risk   | 40/50 (80.0%)  | 32/37 (86.5%)        | 8/13 (61.5%)             | 37/50 (74.0%)      |
 
+## RQ1: comprehension by exposure to the explanation panel
+
+| comprehension_item                        | correct        | Opened the explanation panel   | Requested, never opened the panel   | Never requested a suggestion   |
+|:------------------------------------------|:---------------|:-------------------------------|:------------------------------------|:-------------------------------|
+| Underlining means potentially sensitive   | 49/50 (98.0%)  | 25/25 (100.0%)                 | 11/12 (91.7%)                       | 13/13 (100.0%)                 |
+| Anonymisation reduces identifiability     | 50/50 (100.0%) | 25/25 (100.0%)                 | 12/12 (100.0%)                      | 13/13 (100.0%)                 |
+| Advice depends on information and website | 47/50 (94.0%)  | 25/25 (100.0%)                 | 12/12 (100.0%)                      | 10/13 (76.9%)                  |
+| Lower score means relatively lower risk   | 40/50 (80.0%)  | 22/25 (88.0%)                  | 10/12 (83.3%)                       | 8/13 (61.5%)                   |
+
+Risk score item, opened the panel against did not: 22/25 (88.0%) and 18/25 (72.0%), Fisher's exact p = 0.29.
+
 ## RQ1: endorsement of explanation items by actual exposure
 
 | group                                  |   n | agree_explanations_helped   | agree_enough_choice_over_suggestions   |

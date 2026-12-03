@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 import statsmodels.formula.api as smf
-from scipy.stats import friedmanchisquare, spearmanr, wilcoxon
+from scipy.stats import fisher_exact, friedmanchisquare, spearmanr, wilcoxon
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import (COMPOSITE_LABELS, COMPOSITES, load_logs, load_survey,  # noqa: E402
@@ -196,6 +196,22 @@ def main(root, out):
         row["self_rated_agree"] = pct(int((D[x.self] >= 4).sum()), int(D[x.self].notna().sum())) if x.self else ""
         rows.append(row)
     save(pd.DataFrame(rows), "rq1_comprehension", "RQ1: comprehension and self-rated understanding")
+
+    opened = D.expl_attempts > 0
+    groups = [("Opened the explanation panel", opened),
+              ("Requested, never opened the panel", D.requester & ~opened),
+              ("Never requested a suggestion", ~D.requester)]
+    rows = []
+    for _, x in k.iterrows():
+        row = {"comprehension_item": x["item"], "correct": pct(int(D[x["k"]].sum()), len(D))}
+        for g, m in groups:
+            row[g] = pct(int(D[m][x["k"]].sum()), int(m.sum()))
+        rows.append(row)
+    save(pd.DataFrame(rows), "rq1_comprehension_by_exposure", "RQ1: comprehension by exposure to the explanation panel")
+    so, sn = D[opened].k_score_ok, D[~opened].k_score_ok
+    md.append(f"Risk score item, opened the panel against did not: {pct(int(so.sum()), len(so))} and "
+              f"{pct(int(sn.sum()), len(sn))}, Fisher's exact p = "
+              f"{fisher_exact([[int(so.sum()), int(len(so) - so.sum())], [int(sn.sum()), int(len(sn) - sn.sum())]])[1]:.2f}.\n")
 
     nr = D[~D.requester]
     exp = pd.DataFrame([
