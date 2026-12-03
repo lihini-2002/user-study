@@ -324,13 +324,17 @@ def main(root, out):
         x = x.assign(u=u)[lambda d: d.u != "disputed"]
         return x.assign(notp=((x.u != "P") | x.rule.isin(extra)).astype(int), acc=x.accepted.astype(int))
 
-    bulk = set(r[r.action_source == "apply_all"].attempt_id)
+    bulk = set(r[r.action_source == "apply_all"].attempt_id)       # requests in which Apply All was used
+    bulk_pids = set(r[r.action_source == "apply_all"].pid)        # participants who ever used Apply All
+    nobulk = r[~r.attempt_id.isin(bulk)]
     rows = []
     for label, x in [("agreed labels", split(r)), ("disputed rule counted as preserving", split(r, "P")),
                      ("disputed rule counted as not preserving", split(r, "R")),
                      ("names in the caption request counted as not preserving", split(r, extra=("R07",))),
                      ("explicit decisions only", split(r[r.explicit])), ("chatbot only", split(r[r.site == "chatbot"])),
-                     ("requests without Apply All", split(r[~r.attempt_id.isin(bulk)]))]:
+                     ("requests without Apply All", split(nobulk)),
+                     ("requests without Apply All, names in the caption request counted as not preserving", split(nobulk, extra=("R07",))),
+                     ("participants who never used Apply All", split(r[~r.pid.isin(bulk_pids)]))]:
         no, pr = x[x.notp == 1], x[x.notp == 0]
         pp = x.groupby(["pid", "notp"]).acc.mean().unstack().dropna()
         g = smf.gee("acc ~ notp", "pid", x, family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
@@ -347,6 +351,67 @@ def main(root, out):
          + "By label: " + "; ".join(f"{k} {pct(int(v.acc), int(v.n))}" for k, v in lv.iterrows()) + ". "
          + f"Requests showing two or more suggestions: {len(rq)}; all accepted {int((rq.acc == rq.n).sum())}, none accepted {int((rq.acc == 0).sum())}, "
          f"some accepted {int(((rq.acc > 0) & (rq.acc < rq.n)).sum())}.")
+
+    # Request and participant levels, for all requests and without the requests in which Apply All was used.
+    def by_request(x):
+        g = x.groupby("attempt_id").agg(pid=("pid", "first"), n=("accepted", "size"), acc=("accepted", "sum"))
+        for k, sel in [("p", x.utility == "P"), ("n", x.utility.isin(["R", "B"]))]:
+            c = x[sel].groupby("attempt_id").accepted.agg(["size", "sum"])
+            g["n_" + k], g["a_" + k] = c["size"], c["sum"]
+        return g.fillna(0)
+
+    def levels(x):
+        g = by_request(x)
+        both = g[(g.n_p > 0) & (g.n_n > 0)]
+        rp, rn = both.a_p / both.n_p, both.a_n / both.n_n
+        pp = split(x).groupby(["pid", "notp"]).acc.mean().unstack().dropna()
+        return [("Requests", len(g)), ("Requests: participants", g.pid.nunique()),
+                ("Requests: every suggestion accepted", int((g.acc == g.n).sum())),
+                ("Requests: no suggestion accepted", int((g.acc == 0).sum())),
+                ("Requests: some accepted", int(((g.acc > 0) & (g.acc < g.n)).sum())),
+                ("Requests: some accepted, participants", g[(g.acc > 0) & (g.acc < g.n)].pid.nunique()),
+                ("Requests displaying both kinds", len(both)), ("Requests displaying both kinds: participants", both.pid.nunique()),
+                ("Both kinds: accepted at the same rate", int((rp == rn).sum())),
+                ("Both kinds: same rate, every suggestion accepted", int((both.acc == both.n).sum())),
+                ("Both kinds: same rate, no suggestion accepted", int((both.acc == 0).sum())),
+                ("Both kinds: preserving kind accepted at a higher rate", int((rp > rn).sum())),
+                ("Both kinds: other kind accepted at a higher rate", int((rp < rn).sum())),
+                ("Participants shown both kinds", len(pp)),
+                ("Participants: preserving kind accepted at a higher rate", int((pp[0] > pp[1]).sum())),
+                ("Participants: both kinds accepted at the same rate", int((pp[0] == pp[1]).sum())),
+                ("Participants: other kind accepted at a higher rate", int((pp[0] < pp[1]).sum()))]
+
+    la_, lb_ = levels(r), levels(nobulk)
+    sel = pd.DataFrame({"measure": [k for k, _ in la_], "all_requests": [v for _, v in la_], "without_apply_all": [v for _, v in lb_]})
+    save(sel, "rq2_selectivity", "RQ2: acceptance at the request and participant levels, with and without bulk acceptance",
+         "Without Apply All: the requests in which Apply All was used are removed. Both kinds: replacements labelled as preserving utility "
+         "and replacements labelled as reducing or breaking it, on the labels the annotators agree on. Rates are compared within a request "
+         "(requests displaying both kinds) or within a participant (participants shown both kinds).")
+
+    brk = r[r.utility == "B"]
+    bp = brk.groupby("pid").accepted.agg(["size", "sum"])
+    ab = split(r).groupby(["pid", "notp"]).acc.agg(["size", "sum"]).unstack(fill_value=0)
+    ab = ab[(ab["size"][0] > 0) & (ab["size"][1] > 0)]
+    never = r[~r.pid.isin(bulk_pids)]
+    bb = pd.DataFrame([
+        ("Requests in which Apply All was used", pct(len(bulk), r.attempt_id.nunique())),
+        ("Participants who ever used Apply All", pct(len(bulk_pids), r.pid.nunique())),
+        ("Breaking replacements accepted", pct(int(brk.accepted.sum()), len(brk))),
+        ("... of the accepted, made with Apply All", pct(int((brk.accepted & (brk.action_source == "apply_all")).sum()), int(brk.accepted.sum()))),
+        ("... accepted in requests without Apply All", pct(int(brk[~brk.attempt_id.isin(bulk)].accepted.sum()), int((~brk.attempt_id.isin(bulk)).sum()))),
+        ("Participants shown a breaking replacement", len(bp)),
+        ("... accepted at least one", pct(int((bp["sum"] > 0).sum()), len(bp))),
+        ("... accepted every one shown", pct(int((bp["sum"] == bp["size"]).sum()), len(bp))),
+        ("... accepted none", pct(int((bp["sum"] == 0).sum()), len(bp))),
+        ("Participants shown both kinds who accepted every preserving replacement and no other",
+         pct(int(((ab["sum"][0] == ab["size"][0]) & (ab["sum"][1] == 0)).sum()), len(ab))),
+        ("Requests without Apply All: suggestions accepted", pct(int(nobulk.accepted.sum()), len(nobulk))),
+        ("Requests without Apply All: participants who accepted anything", pct(nobulk[nobulk.accepted].pid.nunique(), nobulk.pid.nunique())),
+        ("Participants who never used Apply All: suggestions accepted", pct(int(never.accepted.sum()), len(never))),
+        ("Participants who never used Apply All: accepted anything", pct(never[never.accepted].pid.nunique(), never.pid.nunique())),
+    ], columns=["measure", "value"])
+    save(bb, "rq2_bulk_and_breaking", "RQ2: bulk acceptance and replacements labelled as breaking utility",
+         "Breaking: the two rules both annotators labelled B (destination in the social post, health condition in the health query).")
 
     sel = D.QID75.map(lambda v: [str(x) for x in v] if isinstance(v, list) else ([] if v is None or (isinstance(v, float) and np.isnan(v)) else [str(v)]))
     rs = pd.DataFrame([{"choice_code": k, "participants": int(sel.map(lambda v: k in v).sum())} for k in sorted({c for v in sel for c in v})])
