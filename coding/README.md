@@ -7,4 +7,4 @@ Two annotators, one an author of the paper and one not, labelled the 21 predefin
 - `labelling_sheet_blank.csv`: the sheet given to each annotator, one row per rule.
 - `annotator_author.csv`, `annotator_non_author.csv`: the two completed sheets.
 
-`analysis/analysis.py` reads the two completed sheets and writes `rq2_annotation_agreement.csv`, `rq2_replacement_rules.csv` and `rq2_acceptance_by_utility.csv` to `results/tables/`.
+`analysis/analysis.py` reads the two completed sheets and writes `rq2_annotation_agreement.csv`, `rq2_replacement_rules.csv`, `rq2_acceptance_by_utility.csv`, `rq2_selectivity.csv` and `rq2_bulk_and_breaking.csv` to `results/tables/`.

@@ -116,17 +116,64 @@ Total displayed 510, accepted 286. Utility: P preserves, R reduces, B breaks.
 
 ## RQ2: acceptance by the utility label of the replacement
 
-| scope                                                  | not_preserved_accepted   | preserved_accepted   |   gee_odds_ratio_not_preserved | gee_95_ci   |   gee_p |   participants_with_both | not_preserved_higher/equal/lower   |
-|:-------------------------------------------------------|:-------------------------|:---------------------|-------------------------------:|:------------|--------:|-------------------------:|:-----------------------------------|
-| agreed labels                                          | 131/235 (55.7%)          | 149/266 (56.0%)      |                          0.980 | 0.58-1.66   |   0.952 |                       35 | 12/14/9                            |
-| disputed rule counted as preserving                    | 131/235 (55.7%)          | 155/275 (56.4%)      |                          1.000 | 0.59-1.69   |   0.992 |                       35 | 12/14/9                            |
-| disputed rule counted as not preserving                | 137/244 (56.1%)          | 149/266 (56.0%)      |                          0.960 | 0.58-1.60   |   0.875 |                       35 | 12/14/9                            |
-| names in the caption request counted as not preserving | 145/294 (49.3%)          | 135/207 (65.2%)      |                          0.590 | 0.30-1.17   |   0.128 |                       35 | 10/14/11                           |
-| explicit decisions only                                | 131/138 (94.9%)          | 149/154 (96.8%)      |                          0.620 | 0.04-9.05   |   0.728 |                       24 | 1/21/2                             |
-| chatbot only                                           | 29/56 (51.8%)            | 61/129 (47.3%)       |                          1.100 | 0.61-1.98   |   0.761 |                       28 | 7/19/2                             |
-| requests without Apply All                             | 38/142 (26.8%)           | 48/165 (29.1%)       |                          0.850 | 0.42-1.73   |   0.656 |                       23 | 6/12/5                             |
+| scope                                                                              | not_preserved_accepted   | preserved_accepted   |   gee_odds_ratio_not_preserved | gee_95_ci   |   gee_p |   participants_with_both | not_preserved_higher/equal/lower   |
+|:-----------------------------------------------------------------------------------|:-------------------------|:---------------------|-------------------------------:|:------------|--------:|-------------------------:|:-----------------------------------|
+| agreed labels                                                                      | 131/235 (55.7%)          | 149/266 (56.0%)      |                          0.980 | 0.58-1.66   |   0.952 |                       35 | 12/14/9                            |
+| disputed rule counted as preserving                                                | 131/235 (55.7%)          | 155/275 (56.4%)      |                          1.000 | 0.59-1.69   |   0.992 |                       35 | 12/14/9                            |
+| disputed rule counted as not preserving                                            | 137/244 (56.1%)          | 149/266 (56.0%)      |                          0.960 | 0.58-1.60   |   0.875 |                       35 | 12/14/9                            |
+| names in the caption request counted as not preserving                             | 145/294 (49.3%)          | 135/207 (65.2%)      |                          0.590 | 0.30-1.17   |   0.128 |                       35 | 10/14/11                           |
+| explicit decisions only                                                            | 131/138 (94.9%)          | 149/154 (96.8%)      |                          0.620 | 0.04-9.05   |   0.728 |                       24 | 1/21/2                             |
+| chatbot only                                                                       | 29/56 (51.8%)            | 61/129 (47.3%)       |                          1.100 | 0.61-1.98   |   0.761 |                       28 | 7/19/2                             |
+| requests without Apply All                                                         | 38/142 (26.8%)           | 48/165 (29.1%)       |                          0.850 | 0.42-1.73   |   0.656 |                       23 | 6/12/5                             |
+| requests without Apply All, names in the caption request counted as not preserving | 41/190 (21.6%)           | 45/117 (38.5%)       |                          0.410 | 0.14-1.17   |   0.095 |                       21 | 5/10/6                             |
+| participants who never used Apply All                                              | 15/86 (17.4%)            | 28/103 (27.2%)       |                          0.500 | 0.16-1.63   |   0.252 |                       13 | 2/7/4                              |
 
 An odds ratio below 1 means replacements that reduce or break utility were accepted less often than those that preserve it. By label: B 46/74 (62.2%); P 149/266 (56.0%); R 85/161 (52.8%); disputed 6/9 (66.7%). Requests showing two or more suggestions: 112; all accepted 59, none accepted 42, some accepted 11.
+
+## RQ2: acceptance at the request and participant levels, with and without bulk acceptance
+
+| measure                                                 |   all_requests |   without_apply_all |
+|:--------------------------------------------------------|---------------:|--------------------:|
+| Requests                                                |            135 |                  83 |
+| Requests: participants                                  |             37 |                  30 |
+| Requests: every suggestion accepted                     |             74 |                  22 |
+| Requests: no suggestion accepted                        |             50 |                  50 |
+| Requests: some accepted                                 |             11 |                  11 |
+| Requests: some accepted, participants                   |              8 |                   8 |
+| Requests displaying both kinds                          |             41 |                  28 |
+| Requests displaying both kinds: participants            |             27 |                  19 |
+| Both kinds: accepted at the same rate                   |             37 |                  24 |
+| Both kinds: same rate, every suggestion accepted        |             19 |                   6 |
+| Both kinds: same rate, no suggestion accepted           |             18 |                  18 |
+| Both kinds: preserving kind accepted at a higher rate   |              1 |                   1 |
+| Both kinds: other kind accepted at a higher rate        |              3 |                   3 |
+| Participants shown both kinds                           |             35 |                  23 |
+| Participants: preserving kind accepted at a higher rate |              9 |                   5 |
+| Participants: both kinds accepted at the same rate      |             14 |                  12 |
+| Participants: other kind accepted at a higher rate      |             12 |                   6 |
+
+Without Apply All: the requests in which Apply All was used are removed. Both kinds: replacements labelled as preserving utility and replacements labelled as reducing or breaking it, on the labels the annotators agree on. Rates are compared within a request (requests displaying both kinds) or within a participant (participants shown both kinds).
+
+## RQ2: bulk acceptance and replacements labelled as breaking utility
+
+| measure                                                                              | value          |
+|:-------------------------------------------------------------------------------------|:---------------|
+| Requests in which Apply All was used                                                 | 52/135 (38.5%) |
+| Participants who ever used Apply All                                                 | 23/37 (62.2%)  |
+| Breaking replacements accepted                                                       | 46/74 (62.2%)  |
+| ... of the accepted, made with Apply All                                             | 29/46 (63.0%)  |
+| ... accepted in requests without Apply All                                           | 16/44 (36.4%)  |
+| Participants shown a breaking replacement                                            | 37             |
+| ... accepted at least one                                                            | 27/37 (73.0%)  |
+| ... accepted every one shown                                                         | 16/37 (43.2%)  |
+| ... accepted none                                                                    | 10/37 (27.0%)  |
+| Participants shown both kinds who accepted every preserving replacement and no other | 0/35 (0.0%)    |
+| Requests without Apply All: suggestions accepted                                     | 87/311 (28.0%) |
+| Requests without Apply All: participants who accepted anything                       | 16/30 (53.3%)  |
+| Participants who never used Apply All: suggestions accepted                          | 43/190 (22.6%) |
+| Participants who never used Apply All: accepted anything                             | 6/14 (42.9%)   |
+
+Breaking: the two rules both annotators labelled B (destination in the social post, health condition in the health query).
 
 ## RQ2: reasons selected for dismissing or overriding (multiple response)
 

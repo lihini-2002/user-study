@@ -1,0 +1,18 @@
+measure,all_requests,without_apply_all
+Requests,135,83
+Requests: participants,37,30
+Requests: every suggestion accepted,74,22
+Requests: no suggestion accepted,50,50
+Requests: some accepted,11,11
+"Requests: some accepted, participants",8,8
+Requests displaying both kinds,41,28
+Requests displaying both kinds: participants,27,19
+Both kinds: accepted at the same rate,37,24
+"Both kinds: same rate, every suggestion accepted",19,6
+"Both kinds: same rate, no suggestion accepted",18,18
+Both kinds: preserving kind accepted at a higher rate,1,1
+Both kinds: other kind accepted at a higher rate,3,3
+Participants shown both kinds,35,23
+Participants: preserving kind accepted at a higher rate,9,5
+Participants: both kinds accepted at the same rate,14,12
+Participants: other kind accepted at a higher rate,12,6
