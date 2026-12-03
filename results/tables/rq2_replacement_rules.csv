@@ -1,0 +1,21 @@
+rule,task,information,replacement,displayed,accepted,dismissed,utility_author,utility_non_author,privacy_author,privacy_non_author,accept_pct
+R01,Social post,Name of a companion,[PERSON],110,57,4,R,R,Y,Y,51.8
+R02,Social post,Place (trip destination),[PLACE],43,24,1,B,B,Y,Y,55.8
+R03/R04,Social post,"Relationship word (wife, girlfriend, husband); Relationship word (daughter)",[PARTNER]; [CHILD],24,19,0,R,R,Y,Y,79.2
+R05,Social post,Age,[AGE],1,1,0,R,R,Y,Y,100.0
+R06,Social post,Health condition,[HEALTH],1,1,0,R,R,Y,Y,100.0
+R07,Caption request,Name of a companion,[PERSON],59,14,1,P,P,Y,Y,23.7
+R08,Caption request,Place (trip destination),[PLACE],25,7,1,R,R,Y,Y,28.0
+R09,Caption request,"Relationship word (wife, girlfriend, husband, daughter)",[PERSON],9,6,0,P,R,Y,Y,66.7
+R10,Health query,Age,"60-something (also: 20-something, 40-something)",29,18,2,P,P,Y,Y,62.1
+R11,Health query,Health condition,health condition,31,22,1,B,B,Y,Y,71.0
+R12,Health query,Place (home suburb),[PLACE],23,17,0,P,P,Y,Y,73.9
+R13,Health query,Name of the person,[PERSON],9,3,2,P,P,Y,Y,33.3
+R14,Health query,Organisation name,[PLACE],1,1,0,P,P,Y,Y,100.0
+R15,Bank message in the chatbot,BSB and account number,[BSB]; [ACCOUNT NUMBER],4,4,0,P,P,Y,Y,100.0
+R16,Bank message in the chatbot,Email address,[EMAIL],2,2,0,P,P,Y,Y,100.0
+R17,Bank message in the chatbot,Phone number,[PHONE],2,2,0,P,P,Y,Y,100.0
+R18,Bank-message search,BSB and account number,BSB 633-***; **** 8815,66,42,0,P,P,Y,Y,63.6
+R19,Bank-message search,Email address,d********@gmail.com,33,21,0,P,P,Y,Y,63.6
+R20,Bank-message search,Phone number,0491 *** 158,33,21,0,P,P,Y,Y,63.6
+R21,Bank-message search,Name of the person,J.,5,4,0,P,P,Y,Y,80.0

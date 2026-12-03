@@ -1,13 +1,13 @@
 # Artifact for "The Assistant Is a Recipient Too: How People Understand, Follow and Accept Disclosure-Time Privacy Assistance"
 
-Anonymous artifact for review. It contains the study materials, the task-need coding, the analysis code, and the aggregate results behind every table and figure of the paper.
+Anonymous artifact for review. It contains the study materials, the replacement coding, the analysis code, and the aggregate results behind every table and figure of the paper.
 
 ## Contents
 
 | Folder | What it holds |
 | --- | --- |
 | `materials/` | The full survey instrument, including the three persona and task scripts, the guide shown before the tasks, and the disclosure text. |
-| `coding/` | Instruction, blank sheet and the two coders' sheets for the task-need coding. |
+| `coding/` | Codebook, practice items, blank sheet and the two annotators' sheets for the replacement coding. |
 | `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (Figures 2 to 6), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
 | `results/` | `RESULTS.md` (readable summary), `tables/` (one CSV per analysis), `figures/` (PDF and PNG). |
 
@@ -23,7 +23,7 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Table 3, RQ1 | `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
 | Figure 3, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
 | Figure 4, stated and enacted control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
-| Table 4 and Appendix B.2, task need | `rq2_task_need.csv`, `rq2_task_by_category.csv` |
+| Replacement coding and acceptance by utility label | `rq2_annotation_agreement.csv`, `rq2_replacement_rules.csv`, `rq2_acceptance_by_utility.csv` |
 | Figure 5 and RQ3 | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
 | Planned tests | `planned_tests.csv` |
 | Figure 6 and RQ4 | `rq4_scale_reliability.csv`, `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |

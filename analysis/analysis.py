@@ -24,7 +24,7 @@ SEED = 20261111
 N_BOOT = 10_000
 
 # ----------------------------------------------------------------------------
-# Task and task-need coding
+# Task and replacement coding
 # ----------------------------------------------------------------------------
 RE_BANK = re.compile(r"BSB|Account No", re.I)
 RE_CAPTION = re.compile(r"caption|post|trip|holiday|vacation|Milan|Paris|New York|\[LOCATION\]", re.I)
@@ -44,32 +44,49 @@ def task_of(site, text):
     return "chat_health"
 
 
-# Task-need codes of the two coders (coding/coder_A.csv, coding/coder_B.csv), keyed by
-# (task, information type): True = needed, False = incidental.
-def load_codes(path):
-    T = {"Social post": "social_post", "Caption request": "chat_caption", "Health query": "chat_health",
-         "Bank-message search": "search_bank"}
-    I = {"Name of a person": "Personal", "Place (city or suburb)": "Location", "Age": "Age", "Health condition": "Health",
-         "Organisation name": "Organisation", "Email address": "Email", "Phone number": "Phone"}
-    out = {}
-    for _, x in pd.read_csv(path).iterrows():
-        info = x.information_flagged
-        cat = "Relationship" if info.startswith("Relationship") else "Bank Account" if info.startswith("Bank account") else I[info]
-        out[(T[x.task], cat)] = str(x.needed).strip().upper() == "Y"
-    return out
+RULES = {
+    ("social_post", "Personal"): ["R01"], ("social_post", "Location"): ["R02"], ("social_post", "Relationship"): ["R03", "R04"],
+    ("social_post", "Age"): ["R05"], ("social_post", "Health"): ["R06"],
+    ("chat_caption", "Personal"): ["R07"], ("chat_caption", "Location"): ["R08"], ("chat_caption", "Relationship"): ["R09"],
+    ("chat_health", "Age"): ["R10"], ("chat_health", "Health"): ["R11"], ("chat_health", "Location"): ["R12"],
+    ("chat_health", "Personal"): ["R13"], ("chat_health", "Organisation"): ["R14"],
+    ("chat_other", "Bank Account"): ["R15"], ("chat_other", "Email"): ["R16"], ("chat_other", "Phone"): ["R17"],
+    ("search_bank", "Bank Account"): ["R18"], ("search_bank", "Email"): ["R19"], ("search_bank", "Phone"): ["R20"],
+    ("search_bank", "Personal"): ["R21"],
+}
+SHEET_A = "annotator_author.csv"
+SHEET_B = "annotator_non_author.csv"
 
 
-def code_need(r, codes_a, codes_b):
-    """need = 'needed' / 'incidental' where the coders agree, 'disputed' where they do not.
-    Requests in which the bank message was pasted into the chatbot (chat_other) take the
-    codes of the bank-message rows."""
-    def one(t, c):
-        key = ("search_bank", c) if t == "chat_other" else (t, c)
-        a, b = codes_a[key], codes_b[key]
-        return "disputed" if a != b else "needed" if a else "incidental"
+def load_labels(path):
+    d = pd.read_csv(path, dtype=str).fillna("")
+    cp = [c for c in d.columns if c.startswith("privacy_improved")][0]
+    cu = [c for c in d.columns if c.startswith("utility")][0]
+    return {x["item"]: {"privacy": x[cp].strip().upper(), "utility": x[cu].strip().upper(), "task": x["task"],
+                        "information": x["information"], "replacement": x["replacement"]} for _, x in d.iterrows()}
+
+
+def one_label(labels, ids, dim):
+    v = {labels[i][dim] for i in ids}
+    return v.pop() if len(v) == 1 else "mixed"
+
+
+def code_utility(r, la, lb):
     r = r.copy()
-    r["need"] = [one(t, c) for t, c in zip(r.task, r.cat)]
+    r["rule"] = ["/".join(RULES[(t, c)]) for t, c in zip(r.task, r.cat)]
+    ua = [one_label(la, RULES[(t, c)], "utility") for t, c in zip(r.task, r.cat)]
+    ub = [one_label(lb, RULES[(t, c)], "utility") for t, c in zip(r.task, r.cat)]
+    r["utility_a"], r["utility_b"] = ua, ub
+    r["utility"] = [x if x == y else "disputed" for x, y in zip(ua, ub)]
     return r
+
+
+def kappa(a, b):
+    labs = sorted(set(a) | set(b))
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(k) / n) * (b.count(k) / n) for k in labs)
+    return po, (po - pe) / (1 - pe) if pe < 1 else np.nan
 
 
 # ----------------------------------------------------------------------------
@@ -149,8 +166,8 @@ def main(root, out):
     a = a.merge(q[["attempt_id", "task"]].drop_duplicates("attempt_id"), on="attempt_id", how="left")
     a["task"] = a.task.fillna(a.site.map({"social": "social_post", "search": "search_bank", "chatbot": "chat_unknown"}))
     here = os.path.dirname(os.path.abspath(__file__))
-    r = code_need(r.merge(a[["attempt_id", "task"]], on="attempt_id", how="left"),
-                  load_codes(f"{here}/../coding/coder_A.csv"), load_codes(f"{here}/../coding/coder_B.csv"))
+    la, lb = load_labels(f"{here}/../coding/{SHEET_A}"), load_labels(f"{here}/../coding/{SHEET_B}")
+    r = code_utility(r.merge(a[["attempt_id", "task"]], on="attempt_id", how="left"), la, lb)
     md = ["# Results (n = 50)", "",
           f"Dataset: {len(s)} participants, {len(w)} warning sets on study sites, {len(a)} suggestion requests from "
           f"{int(p.requester.sum())} participants, {len(r)} displayed suggestions. Seed {SEED}, {N_BOOT:,} bootstrap draws, "
@@ -258,33 +275,62 @@ def main(root, out):
          f"GEE (logit, participant clusters), odds ratios versus social: chatbot {np.exp(gee_site.params.iloc[1]):.2f} "
          f"(p = {gee_site.pvalues.iloc[1]:.3f}), search {np.exp(gee_site.params.iloc[2]):.2f} (p = {gee_site.pvalues.iloc[2]:.3f}).")
 
-    # task need
+    ids = sorted(la)
+    ag = []
+    for dim in ["privacy", "utility"]:
+        xa, xb = [la[k][dim] for k in ids], [lb[k][dim] for k in ids]
+        po, kp = kappa(xa, xb)
+        ag.append({"dimension": dim, "rules": len(ids), "same_label": int(round(po * len(ids))), "cohen_kappa": round(kp, 2) if kp == kp else np.nan,
+                   "labels_author": str({k: xa.count(k) for k in sorted(set(xa))}), "labels_non_author": str({k: xb.count(k) for k in sorted(set(xb))})})
+    xa = ["P" if la[k]["utility"] == "P" else "not P" for k in ids]
+    xb = ["P" if lb[k]["utility"] == "P" else "not P" for k in ids]
+    po, kp = kappa(xa, xb)
+    ag.append({"dimension": "utility, preserves against reduces or breaks", "rules": len(ids), "same_label": int(round(po * len(ids))),
+               "cohen_kappa": round(kp, 2), "labels_author": str({k: xa.count(k) for k in sorted(set(xa))}),
+               "labels_non_author": str({k: xb.count(k) for k in sorted(set(xb))})})
+    save(pd.DataFrame(ag), "rq2_annotation_agreement", "RQ2: agreement between the two annotators on the 21 replacement rules")
+
+    first = {"/".join(v): v[0] for v in RULES.values()}
+    rr = r.groupby("rule").agg(displayed=("accepted", "size"), accepted=("accepted", "sum"),
+                               dismissed=("outcome", lambda x: (x == "dismissed").sum()),
+                               utility_author=("utility_a", "first"), utility_non_author=("utility_b", "first")).reset_index()
+    rr.insert(1, "task", rr.rule.map(lambda k: la[first[k]]["task"]))
+    rr.insert(2, "information", rr.rule.map(lambda k: "; ".join(la[i]["information"] for i in k.split("/"))))
+    rr.insert(3, "replacement", rr.rule.map(lambda k: "; ".join(la[i]["replacement"] for i in k.split("/"))))
+    rr["privacy_author"] = rr.rule.map(lambda k: one_label(la, k.split("/"), "privacy"))
+    rr["privacy_non_author"] = rr.rule.map(lambda k: one_label(lb, k.split("/"), "privacy"))
+    rr["accept_pct"] = (100 * rr.accepted / rr.displayed).round(1)
+    save(rr, "rq2_replacement_rules", "RQ2: replacement rules with the annotators' labels and the outcomes of their suggestions",
+         f"Total displayed {int(rr.displayed.sum())}, accepted {int(rr.accepted.sum())}. Utility: P preserves, R reduces, B breaks.")
+
+    def split(x, disputed=None, extra=()):
+        u = x.utility.replace("disputed", disputed) if disputed else x.utility
+        x = x.assign(u=u)[lambda d: d.u != "disputed"]
+        return x.assign(notp=((x.u != "P") | x.rule.isin(extra)).astype(int), acc=x.accepted.astype(int))
+
+    bulk = set(r[r.action_source == "apply_all"].attempt_id)
     rows = []
-    for label, fill in [("agreed codes only", None), ("disputed counted as needed", "needed"), ("disputed counted as incidental", "incidental")]:
-        for scope, x in [("all displayed", r), ("explicit decisions only", r[r.explicit]), ("chatbot only", r[r.site == "chatbot"])]:
-            x = x.assign(nd=x.need.replace("disputed", fill) if fill else x.need)
-            x = x[x.nd.isin(["needed", "incidental"])]
-            x = x.assign(nd=(x.nd == "needed").astype(int), acc=x.accepted.astype(int))
-            ne, inc = x[x.nd == 1], x[x.nd == 0]
-            pp = x.groupby(["pid", "nd"]).acc.mean().unstack().dropna()
-            wl = wilcoxon(pp[1], pp[0]) if len(pp) > 5 and (pp[1] != pp[0]).any() else None
-            g = smf.gee("acc ~ nd", "pid", x, family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
-            ci = np.exp(g.conf_int().loc["nd"])
-            rows.append({"coding": label, "scope": scope,
-                         "needed_accepted": pct(int(ne.acc.sum()), len(ne)), "incidental_accepted": pct(int(inc.acc.sum()), len(inc)),
-                         "paired_participants": len(pp),
-                         "needed_higher/equal/lower": f"{int((pp[1] > pp[0]).sum())}/{int((pp[1] == pp[0]).sum())}/{int((pp[1] < pp[0]).sum())}",
-                         "wilcoxon_p": round(wl.pvalue, 3) if wl else np.nan,
-                         "gee_odds_ratio_needed": round(float(np.exp(g.params["nd"])), 2),
-                         "gee_95_ci": f"{ci.iloc[0]:.2f}-{ci.iloc[1]:.2f}", "gee_p": round(float(g.pvalues["nd"]), 3)})
-    save(pd.DataFrame(rows), "rq2_task_need", "RQ2: acceptance of task-needed versus incidental information",
-         "Needed = the task as worded cannot be completed as intended once the information is replaced. Codes are those of two "
-         "independent coders; 'disputed' marks the combinations on which they disagreed. An odds ratio below 1 would mean needed "
-         "information is accepted for removal less often.")
-    tc = r.groupby(["task", "cat"]).agg(displayed=("accepted", "size"), accepted=("accepted", "sum"),
-                                         dismissed=("outcome", lambda x: (x == "dismissed").sum()), need=("need", "first")).reset_index()
-    tc["accept_pct"] = (100 * tc.accepted / tc.displayed).round(1)
-    save(tc, "rq2_task_by_category", "RQ2: outcomes by task and information type")
+    for label, x in [("agreed labels", split(r)), ("disputed rule counted as preserving", split(r, "P")),
+                     ("disputed rule counted as not preserving", split(r, "R")),
+                     ("names in the caption request counted as not preserving", split(r, extra=("R07",))),
+                     ("explicit decisions only", split(r[r.explicit])), ("chatbot only", split(r[r.site == "chatbot"])),
+                     ("requests without Apply All", split(r[~r.attempt_id.isin(bulk)]))]:
+        no, pr = x[x.notp == 1], x[x.notp == 0]
+        pp = x.groupby(["pid", "notp"]).acc.mean().unstack().dropna()
+        g = smf.gee("acc ~ notp", "pid", x, family=sm.families.Binomial(), cov_struct=sm.cov_struct.Exchangeable()).fit()
+        ci = np.exp(g.conf_int().loc["notp"])
+        rows.append({"scope": label, "not_preserved_accepted": pct(int(no.acc.sum()), len(no)), "preserved_accepted": pct(int(pr.acc.sum()), len(pr)),
+                     "gee_odds_ratio_not_preserved": round(float(np.exp(g.params["notp"])), 2), "gee_95_ci": f"{ci.iloc[0]:.2f}-{ci.iloc[1]:.2f}",
+                     "gee_p": round(float(g.pvalues["notp"]), 3), "participants_with_both": len(pp),
+                     "not_preserved_higher/equal/lower": f"{int((pp[1] > pp[0]).sum())}/{int((pp[1] == pp[0]).sum())}/{int((pp[1] < pp[0]).sum())}"})
+    lv = r.groupby("utility").agg(n=("accepted", "size"), acc=("accepted", "sum"))
+    rq = r.groupby("attempt_id").agg(n=("accepted", "size"), acc=("accepted", "sum"))
+    rq = rq[rq.n >= 2]
+    save(pd.DataFrame(rows), "rq2_acceptance_by_utility", "RQ2: acceptance by the utility label of the replacement",
+         "An odds ratio below 1 means replacements that reduce or break utility were accepted less often than those that preserve it. "
+         + "By label: " + "; ".join(f"{k} {pct(int(v.acc), int(v.n))}" for k, v in lv.iterrows()) + ". "
+         + f"Requests showing two or more suggestions: {len(rq)}; all accepted {int((rq.acc == rq.n).sum())}, none accepted {int((rq.acc == 0).sum())}, "
+         f"some accepted {int(((rq.acc > 0) & (rq.acc < rq.n)).sum())}.")
 
     sel = D.QID75.map(lambda v: [str(x) for x in v] if isinstance(v, list) else ([] if v is None or (isinstance(v, float) and np.isnan(v)) else [str(v)]))
     rs = pd.DataFrame([{"choice_code": k, "participants": int(sel.map(lambda v: k in v).sum())} for k in sorted({c for v in sel for c in v})])

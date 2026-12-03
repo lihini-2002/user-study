@@ -1,0 +1,4 @@
+dimension,rules,same_label,cohen_kappa,labels_author,labels_non_author
+privacy,21,21,,{'Y': 21},{'Y': 21}
+utility,21,20,0.91,"{'B': 2, 'P': 13, 'R': 6}","{'B': 2, 'P': 12, 'R': 7}"
+"utility, preserves against reduces or breaks",21,20,0.9,"{'P': 13, 'not P': 8}","{'P': 12, 'not P': 9}"

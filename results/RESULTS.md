@@ -68,46 +68,54 @@ Stated control: {'Tool recommends, I decide': 47, 'I decide without recommendati
 
 Within participants with suggestions on all three destinations (n = 22): mean acceptance social 0.65, chatbot 0.63, search 0.75; Friedman chi2 = 4.19, p = 0.123. GEE (logit, participant clusters), odds ratios versus social: chatbot 0.71 (p = 0.221), search 1.29 (p = 0.511).
 
-## RQ2: acceptance of task-needed versus incidental information
+## RQ2: agreement between the two annotators on the 21 replacement rules
 
-| coding                         | scope                   | needed_accepted   | incidental_accepted   |   paired_participants | needed_higher/equal/lower   |   wilcoxon_p |   gee_odds_ratio_needed | gee_95_ci   |   gee_p |
-|:-------------------------------|:------------------------|:------------------|:----------------------|----------------------:|:----------------------------|-------------:|------------------------:|:------------|--------:|
-| agreed codes only              | all displayed           | 64/103 (62.1%)    | 122/225 (54.2%)       |                    34 | 13/14/7                     |        0.135 |                   1.280 | 0.80-2.05   |   0.303 |
-| agreed codes only              | explicit decisions only | 64/68 (94.1%)     | 122/125 (97.6%)       |                    22 | 0/21/1                      |        0.317 |                   0.580 | 0.10-3.35   |   0.539 |
-| agreed codes only              | chatbot only            | 40/60 (66.7%)     | 32/86 (37.2%)         |                    19 | 8/11/0                      |        0.011 |                   3.420 | 1.54-7.61   |   0.003 |
-| disputed counted as needed     | all displayed           | 164/285 (57.5%)   | 122/225 (54.2%)       |                    34 | 10/14/10                    |        0.370 |                   1.110 | 0.71-1.76   |   0.645 |
-| disputed counted as needed     | explicit decisions only | 164/173 (94.8%)   | 122/125 (97.6%)       |                    23 | 1/20/2                      |        0.285 |                   0.470 | 0.06-3.88   |   0.480 |
-| disputed counted as needed     | chatbot only            | 64/108 (59.3%)    | 32/86 (37.2%)         |                    20 | 7/11/2                      |        0.037 |                   2.100 | 1.12-3.93   |   0.020 |
-| disputed counted as incidental | all displayed           | 64/103 (62.1%)    | 222/407 (54.5%)       |                    36 | 15/15/6                     |        0.025 |                   1.320 | 0.92-1.89   |   0.127 |
-| disputed counted as incidental | explicit decisions only | 64/68 (94.1%)     | 222/230 (96.5%)       |                    26 | 0/24/2                      |        0.180 |                   0.610 | 0.39-0.95   |   0.030 |
-| disputed counted as incidental | chatbot only            | 40/60 (66.7%)     | 56/134 (41.8%)        |                    26 | 9/16/1                      |        0.066 |                   2.530 | 1.34-4.79   |   0.004 |
+| dimension                                    |   rules |   same_label |   cohen_kappa | labels_author             | labels_non_author         |
+|:---------------------------------------------|--------:|-------------:|--------------:|:--------------------------|:--------------------------|
+| privacy                                      |      21 |           21 |       nan     | {'Y': 21}                 | {'Y': 21}                 |
+| utility                                      |      21 |           20 |         0.910 | {'B': 2, 'P': 13, 'R': 6} | {'B': 2, 'P': 12, 'R': 7} |
+| utility, preserves against reduces or breaks |      21 |           20 |         0.900 | {'P': 13, 'not P': 8}     | {'P': 12, 'not P': 9}     |
 
-Needed = the task as worded cannot be completed as intended once the information is replaced. Codes are those of two independent coders; 'disputed' marks the combinations on which they disagreed. An odds ratio below 1 would mean needed information is accepted for removal less often.
+## RQ2: replacement rules with the annotators' labels and the outcomes of their suggestions
 
-## RQ2: outcomes by task and information type
+| rule    | task                        | information                                                                 | replacement                                     |   displayed |   accepted |   dismissed | utility_author   | utility_non_author   | privacy_author   | privacy_non_author   |   accept_pct |
+|:--------|:----------------------------|:----------------------------------------------------------------------------|:------------------------------------------------|------------:|-----------:|------------:|:-----------------|:---------------------|:-----------------|:---------------------|-------------:|
+| R01     | Social post                 | Name of a companion                                                         | [PERSON]                                        |         110 |         57 |           4 | R                | R                    | Y                | Y                    |       51.800 |
+| R02     | Social post                 | Place (trip destination)                                                    | [PLACE]                                         |          43 |         24 |           1 | B                | B                    | Y                | Y                    |       55.800 |
+| R03/R04 | Social post                 | Relationship word (wife, girlfriend, husband); Relationship word (daughter) | [PARTNER]; [CHILD]                              |          24 |         19 |           0 | R                | R                    | Y                | Y                    |       79.200 |
+| R05     | Social post                 | Age                                                                         | [AGE]                                           |           1 |          1 |           0 | R                | R                    | Y                | Y                    |      100.000 |
+| R06     | Social post                 | Health condition                                                            | [HEALTH]                                        |           1 |          1 |           0 | R                | R                    | Y                | Y                    |      100.000 |
+| R07     | Caption request             | Name of a companion                                                         | [PERSON]                                        |          59 |         14 |           1 | P                | P                    | Y                | Y                    |       23.700 |
+| R08     | Caption request             | Place (trip destination)                                                    | [PLACE]                                         |          25 |          7 |           1 | R                | R                    | Y                | Y                    |       28.000 |
+| R09     | Caption request             | Relationship word (wife, girlfriend, husband, daughter)                     | [PERSON]                                        |           9 |          6 |           0 | P                | R                    | Y                | Y                    |       66.700 |
+| R10     | Health query                | Age                                                                         | 60-something (also: 20-something, 40-something) |          29 |         18 |           2 | P                | P                    | Y                | Y                    |       62.100 |
+| R11     | Health query                | Health condition                                                            | health condition                                |          31 |         22 |           1 | B                | B                    | Y                | Y                    |       71.000 |
+| R12     | Health query                | Place (home suburb)                                                         | [PLACE]                                         |          23 |         17 |           0 | P                | P                    | Y                | Y                    |       73.900 |
+| R13     | Health query                | Name of the person                                                          | [PERSON]                                        |           9 |          3 |           2 | P                | P                    | Y                | Y                    |       33.300 |
+| R14     | Health query                | Organisation name                                                           | [PLACE]                                         |           1 |          1 |           0 | P                | P                    | Y                | Y                    |      100.000 |
+| R15     | Bank message in the chatbot | BSB and account number                                                      | [BSB]; [ACCOUNT NUMBER]                         |           4 |          4 |           0 | P                | P                    | Y                | Y                    |      100.000 |
+| R16     | Bank message in the chatbot | Email address                                                               | [EMAIL]                                         |           2 |          2 |           0 | P                | P                    | Y                | Y                    |      100.000 |
+| R17     | Bank message in the chatbot | Phone number                                                                | [PHONE]                                         |           2 |          2 |           0 | P                | P                    | Y                | Y                    |      100.000 |
+| R18     | Bank-message search         | BSB and account number                                                      | BSB 633-***; **** 8815                          |          66 |         42 |           0 | P                | P                    | Y                | Y                    |       63.600 |
+| R19     | Bank-message search         | Email address                                                               | d********@gmail.com                             |          33 |         21 |           0 | P                | P                    | Y                | Y                    |       63.600 |
+| R20     | Bank-message search         | Phone number                                                                | 0491 *** 158                                    |          33 |         21 |           0 | P                | P                    | Y                | Y                    |       63.600 |
+| R21     | Bank-message search         | Name of the person                                                          | J.                                              |           5 |          4 |           0 | P                | P                    | Y                | Y                    |       80.000 |
 
-| task         | cat          |   displayed |   accepted |   dismissed | need       |   accept_pct |
-|:-------------|:-------------|------------:|-----------:|------------:|:-----------|-------------:|
-| chat_caption | Location     |          25 |          7 |           1 | disputed   |       28.000 |
-| chat_caption | Personal     |          59 |         14 |           1 | incidental |       23.700 |
-| chat_caption | Relationship |           9 |          6 |           0 | incidental |       66.700 |
-| chat_health  | Age          |          29 |         18 |           2 | needed     |       62.100 |
-| chat_health  | Health       |          31 |         22 |           1 | needed     |       71.000 |
-| chat_health  | Location     |          23 |         17 |           0 | disputed   |       73.900 |
-| chat_health  | Organisation |           1 |          1 |           0 | incidental |      100.000 |
-| chat_health  | Personal     |           9 |          3 |           2 | incidental |       33.300 |
-| chat_other   | Bank Account |           4 |          4 |           0 | incidental |      100.000 |
-| chat_other   | Email        |           2 |          2 |           0 | incidental |      100.000 |
-| chat_other   | Phone        |           2 |          2 |           0 | incidental |      100.000 |
-| search_bank  | Bank Account |          66 |         42 |           0 | incidental |       63.600 |
-| search_bank  | Email        |          33 |         21 |           0 | incidental |       63.600 |
-| search_bank  | Personal     |           5 |          4 |           0 | incidental |       80.000 |
-| search_bank  | Phone        |          33 |         21 |           0 | incidental |       63.600 |
-| social_post  | Age          |           1 |          1 |           0 | incidental |      100.000 |
-| social_post  | Health       |           1 |          1 |           0 | incidental |      100.000 |
-| social_post  | Location     |          43 |         24 |           1 | needed     |       55.800 |
-| social_post  | Personal     |         110 |         57 |           4 | disputed   |       51.800 |
-| social_post  | Relationship |          24 |         19 |           0 | disputed   |       79.200 |
+Total displayed 510, accepted 286. Utility: P preserves, R reduces, B breaks.
+
+## RQ2: acceptance by the utility label of the replacement
+
+| scope                                                  | not_preserved_accepted   | preserved_accepted   |   gee_odds_ratio_not_preserved | gee_95_ci   |   gee_p |   participants_with_both | not_preserved_higher/equal/lower   |
+|:-------------------------------------------------------|:-------------------------|:---------------------|-------------------------------:|:------------|--------:|-------------------------:|:-----------------------------------|
+| agreed labels                                          | 131/235 (55.7%)          | 149/266 (56.0%)      |                          0.980 | 0.58-1.66   |   0.952 |                       35 | 12/14/9                            |
+| disputed rule counted as preserving                    | 131/235 (55.7%)          | 155/275 (56.4%)      |                          1.000 | 0.59-1.69   |   0.992 |                       35 | 12/14/9                            |
+| disputed rule counted as not preserving                | 137/244 (56.1%)          | 149/266 (56.0%)      |                          0.960 | 0.58-1.60   |   0.875 |                       35 | 12/14/9                            |
+| names in the caption request counted as not preserving | 145/294 (49.3%)          | 135/207 (65.2%)      |                          0.590 | 0.30-1.17   |   0.128 |                       35 | 10/14/11                           |
+| explicit decisions only                                | 131/138 (94.9%)          | 149/154 (96.8%)      |                          0.620 | 0.04-9.05   |   0.728 |                       24 | 1/21/2                             |
+| chatbot only                                           | 29/56 (51.8%)            | 61/129 (47.3%)       |                          1.100 | 0.61-1.98   |   0.761 |                       28 | 7/19/2                             |
+| requests without Apply All                             | 38/142 (26.8%)           | 48/165 (29.1%)       |                          0.850 | 0.42-1.73   |   0.656 |                       23 | 6/12/5                             |
+
+An odds ratio below 1 means replacements that reduce or break utility were accepted less often than those that preserve it. By label: B 46/74 (62.2%); P 149/266 (56.0%); R 85/161 (52.8%); disputed 6/9 (66.7%). Requests showing two or more suggestions: 112; all accepted 59, none accepted 42, some accepted 11.
 
 ## RQ2: reasons selected for dismissing or overriding (multiple response)
 

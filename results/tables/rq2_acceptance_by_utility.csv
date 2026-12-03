@@ -1,0 +1,8 @@
+scope,not_preserved_accepted,preserved_accepted,gee_odds_ratio_not_preserved,gee_95_ci,gee_p,participants_with_both,not_preserved_higher/equal/lower
+agreed labels,131/235 (55.7%),149/266 (56.0%),0.98,0.58-1.66,0.952,35,12/14/9
+disputed rule counted as preserving,131/235 (55.7%),155/275 (56.4%),1.0,0.59-1.69,0.992,35,12/14/9
+disputed rule counted as not preserving,137/244 (56.1%),149/266 (56.0%),0.96,0.58-1.60,0.875,35,12/14/9
+names in the caption request counted as not preserving,145/294 (49.3%),135/207 (65.2%),0.59,0.30-1.17,0.128,35,10/14/11
+explicit decisions only,131/138 (94.9%),149/154 (96.8%),0.62,0.04-9.05,0.728,24,1/21/2
+chatbot only,29/56 (51.8%),61/129 (47.3%),1.1,0.61-1.98,0.761,28,7/19/2
+requests without Apply All,38/142 (26.8%),48/165 (29.1%),0.85,0.42-1.73,0.656,23,6/12/5

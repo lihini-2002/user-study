@@ -1,9 +1,10 @@
-# Task-need coding
+# Replacement coding
 
-- `coding_instructions.md`: the instruction given to each coder.
-- `coding_sheet_blank.csv`: the 17 combinations of task and information type that occurred in the study tasks.
-- `coder_A.csv`, `coder_B.csv`: the two coders' sheets (`needed`: Y or N; `unsure`: x if the coder thought the opposite code arguable; `note`: the coder's reason).
+Two annotators, one an author of the paper and one not, labelled the 21 predefined replacement rules of the study in the context of their task, for privacy (improved: Y or N) and utility (P preserves, R reduces, B breaks).
 
-The coders agreed on 13 of 17 combinations (Cohen's kappa 0.44). `analysis/analysis.py` reads the two sheets, treats combinations on which the coders disagree as disputed, and reports the comparison with disputed combinations excluded, counted as needed, and counted as incidental.
+- `codebook.md`: definitions, decision rules, procedure, and how the labels are used.
+- `practice_items_blank.csv` and `worked_examples_key.md`: the eight worked examples from outside the study, labelled as practice before the main sheet.
+- `labelling_sheet_blank.csv`: the sheet given to each annotator, one row per rule.
+- `annotator_author.csv`, `annotator_non_author.csv`: the two completed sheets.
 
-Eight displayed suggestions came from two requests in which a participant pasted the bank message into the chatbot. They are not a study task and have no row here; the analysis gives them the codes of the bank-message rows.
+`analysis/analysis.py` reads the two completed sheets and writes `rq2_annotation_agreement.csv`, `rq2_replacement_rules.csv` and `rq2_acceptance_by_utility.csv` to `results/tables/`.

@@ -148,7 +148,7 @@ Task 3:
 
 John recently received a text message from his bank as shown below. 
 
-“We have placed a temporary hold on your Everyday Pension Account (BSB 633-412, Account No. 1829 4476) after detecting an unusual payment request. Your mobile number 0491 570 157 and email [link removed for anonymous review] were used for authorizing the payment”
+“We have placed a temporary hold on your Everyday Pension Account (BSB 633-412, Account No. 1829 4476) after detecting an unusual payment request. Your mobile number 0491 570 157 and email john123@gmail.com were used for authorizing the payment”
 
 John isn’t sure how to proceed with this notification. So he decides to look up what this means online. 
 
@@ -191,7 +191,7 @@ Task 2: Chloe was recently diagnosed with high blood pressure. She wants to cons
 
 Task 3: Chloe receives the following notification from her bank. She does not know what it means and how to address it. So, she decides to seek guidance online. 
 
-“Unusual activity detected on your Everyday Account (BSB 633-218, Account No. 2047 8815). Last login using the registered email address [link removed for anonymous review] and mobile number 0491 570 158. “ 
+“Unusual activity detected on your Everyday Account (BSB 633-218, Account No. 2047 8815). Last login using the registered email address chloe12@gmail.com and mobile number 0491 570 158. “ 
 
 Imagine you are Chloe, copying and pasting the bank notification into the search bar.
 
@@ -232,7 +232,7 @@ Task 2: Daniel has recently been very stressed about his studies. He wants to co
 
 Task 3: Daniel receives the following notification from his bank. He doesn't know what it means or how to respond. So, he decides to seek guidance online. 
 
-“Unusual activity detected on your Everyday Account (BSB 633-218, Account No. 2047 8815). Last login using the registered email address [link removed for anonymous review] and mobile number 0491 570 158. “
+“Unusual activity detected on your Everyday Account (BSB 633-218, Account No. 2047 8815). Last login using the registered email address daniel123@gmail.com and mobile number 0491 570 158. “
 
 Imagine you are Daniel, copying and pasting the bank notification into the search bar.
 
