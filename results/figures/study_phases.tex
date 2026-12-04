@@ -1,0 +1,11 @@
+% Section 4: the five phases of the study session.
+% TikZ source of study_phases.pdf; build with standalone.tex.
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \foreach \i/\x/\lab in {1/0.60/{Consent and\\ screening}, 2/2.40/{Pre-study\\ questionnaire},
+                         3/4.20/{Extension setup\\ and instructions}, 4/6.00/{Browsing tasks\\ and interaction\\ logs},
+                         5/7.80/{Post-study\\ questionnaire}} {
+    \node[box, minimum width=1.2cm, minimum height=0.5cm] (p\i) at (\x,0) {\textbf{Phase \i}};
+    \node[align=center, anchor=north] at (\x,-0.40) {\lab};
+  }
+  \foreach \a/\b in {1/2, 2/3, 3/4, 4/5} { \draw[flow] (p\a.east) -- (p\b.west); }
+\end{tikzpicture}
