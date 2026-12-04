@@ -1,0 +1,63 @@
+% Section 5.3: behaviour, expectation and comfort, in the order measured.
+% Monochrome TikZ source of fig_expectation_comfort_tree.pdf.
+% Needs \usetikzlibrary{arrows.meta} if \input directly.
+\begin{tikzpicture}[
+    x=1cm, y=1cm,
+    every node/.style={font=\fontsize{7}{8.3}\selectfont, inner sep=0pt},
+    box/.style={draw, line width=0.5pt, rectangle, align=center, inner sep=2pt},
+    flow/.style={-{Latex[length=3.6pt, width=2.8pt]}, line width=0.5pt},
+    head/.style={align=center, anchor=south, font=\fontsize{7}{8.3}\selectfont},
+  ]
+  % ---- column headings: order of measurement --------------------------------
+  \node[head] at (2.60,5.32) {\textbf{During the tasks}\\ \textit{behaviour}};
+  \node[head] at (4.875,5.32) {\textbf{After the tasks}\\ \textit{expectation}};
+  \node[head] at (7.40,5.32) {\textbf{After disclosure}\\ \textit{comfort with text}\\ \textit{sent to the backend}};
+
+  % ---- disclosure of data practices ------------------------------------------
+  \draw[line width=0.4pt, dash pattern=on 2.2pt off 1.6pt] (6.10,-0.12) -- (6.10,5.25);
+  \node[anchor=north, align=center, font=\fontsize{6.6}{7.8}\selectfont\itshape]
+        at (6.10,-0.18) {data practices disclosed};
+
+  % ---- participants and behaviour ------------------------------------------
+  \node[box, minimum width=1.25cm, minimum height=0.86cm] (all) at (0.625,2.48)
+        {\textbf{50}\\ participants};
+  \node[box, minimum width=1.5cm, minimum height=0.86cm] (req) at (2.60,3.72)
+        {Requested\\ suggestions\\ \textbf{37}};
+  \node[box, minimum width=1.5cm, minimum height=0.86cm] (non) at (2.60,1.24)
+        {Did not\\ request\\ \textbf{13}};
+
+  % ---- expectation -----------------------------------------------------------
+  \node[box, minimum width=1.85cm, minimum height=1.02cm] (rl) at (4.875,4.34)
+        {Local processing,\\ no external\\ transmission \textbf{17}};
+  \node[box, minimum width=1.85cm, minimum height=1.02cm] (ro) at (4.875,3.10)
+        {Other\\ expectation \textbf{20}};
+  \node[box, minimum width=1.85cm, minimum height=1.02cm] (nl) at (4.875,1.86)
+        {Local processing,\\ no external\\ transmission \textbf{7}};
+  \node[box, minimum width=1.85cm, minimum height=1.02cm] (no) at (4.875,0.62)
+        {Other\\ expectation \textbf{6}};
+
+  % ---- comfort ----------------------------------------------------------------
+  \foreach \name/\yc/\u/\n/\c in {rl/4.34/7/4/6, ro/3.10/8/4/8, nl/1.86/3/2/2, no/0.62/0/2/4} {
+    \draw[line width=0.5pt] (6.40,\yc-0.51) rectangle (8.40,\yc+0.51);
+    \draw[line width=0.3pt] (6.40,\yc+0.17) -- (8.40,\yc+0.17);
+    \draw[line width=0.3pt] (6.40,\yc-0.17) -- (8.40,\yc-0.17);
+    \node[anchor=west] at (6.48,\yc+0.34) {Uncomfortable};
+    \node[anchor=east] at (8.32,\yc+0.34) {\textbf{\u}};
+    \node[anchor=west] at (6.48,\yc) {Neutral};
+    \node[anchor=east] at (8.32,\yc) {\textbf{\n}};
+    \node[anchor=west] at (6.48,\yc-0.34) {Comfortable};
+    \node[anchor=east] at (8.32,\yc-0.34) {\textbf{\c}};
+    \coordinate (leaf-\name) at (6.40,\yc);
+  }
+  % the uncomfortable requesters: 7 + 8 = 15
+  \draw[line width=1.1pt] (6.40,4.34+0.17) rectangle (8.40,4.34+0.51);
+
+  % ---- branches ---------------------------------------------------------------
+  \draw[flow] (all.east) -- ++(0.3,0) |- (req.west);
+  \draw[flow] (all.east) -- ++(0.3,0) |- (non.west);
+  \draw[flow] (req.east) -- ++(0.3,0) |- (rl.west);
+  \draw[flow] (req.east) -- ++(0.3,0) |- (ro.west);
+  \draw[flow] (non.east) -- ++(0.3,0) |- (nl.west);
+  \draw[flow] (non.east) -- ++(0.3,0) |- (no.west);
+  \foreach \name in {rl, ro, nl, no} { \draw[flow] (\name.east) -- (leaf-\name); }
+\end{tikzpicture}
