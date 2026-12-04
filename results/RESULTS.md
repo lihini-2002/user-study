@@ -155,6 +155,15 @@ Total displayed 510, accepted 286. Utility: P preserves, R reduces, B breaks.
 
 An odds ratio below 1 means replacements that reduce or break utility were accepted less often than those that preserve it. By label: B 46/74 (62.2%); P 149/266 (56.0%); R 85/161 (52.8%); disputed 6/9 (66.7%). Requests showing two or more suggestions: 112; all accepted 59, none accepted 42, some accepted 11.
 
+## RQ2: outcome of displayed suggestions by utility label
+
+| replacement               |   displayed |   accepted_individually |   accepted_in_bulk |   dismissed |   left_undecided |   accepted_individually_pct |   accepted_in_bulk_pct |   dismissed_pct |   left_undecided_pct |
+|:--------------------------|------------:|------------------------:|-------------------:|------------:|-----------------:|----------------------------:|-----------------------:|----------------:|---------------------:|
+| Preserves utility         |         266 |                      49 |                100 |           5 |              112 |                      18.400 |                 37.600 |           1.900 |               42.100 |
+| Reduces or breaks utility |         235 |                      42 |                 89 |           7 |               97 |                      17.900 |                 37.900 |           3.000 |               41.300 |
+
+Labels the two annotators agree on; the disputed rule is excluded. Left undecided: unresolved, invalidated or pending.
+
 ## RQ2: acceptance at the request and participant levels, with and without bulk acceptance
 
 | measure                                                 |   all_requests |   without_apply_all |
@@ -249,6 +258,12 @@ Breaking: the two rules both annotators labelled B (destination in the social po
 | Requesters (sent text) | Any other answer                                                                   |               8 |         4 |             8 |  20 |
 | Requesters (sent text) | ... of whom expected some information to be sent externally                        |               6 |         2 |             7 |  15 |
 | Requesters (sent text) | All                                                                                |              15 |         8 |            14 |  37 |
+| Non-requesters         | Local processing expected, external sending not expected                           |               3 |         2 |             2 |   7 |
+| Non-requesters         | ... of whom answered that external sending would probably or definitely not happen |               3 |         0 |             1 |   4 |
+| Non-requesters         | ... of whom were not sure about external sending                                   |               0 |         2 |             1 |   3 |
+| Non-requesters         | Any other answer                                                                   |               0 |         2 |             4 |   6 |
+| Non-requesters         | ... of whom expected some information to be sent externally                        |               0 |         2 |             2 |   4 |
+| Non-requesters         | All                                                                                |               3 |         4 |             6 |  13 |
 | All participants       | Local processing expected, external sending not expected                           |              10 |         6 |             8 |  24 |
 | All participants       | ... of whom answered that external sending would probably or definitely not happen |               6 |         1 |             5 |  12 |
 | All participants       | ... of whom were not sure about external sending                                   |               4 |         5 |             3 |  12 |

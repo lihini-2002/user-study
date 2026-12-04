@@ -26,11 +26,12 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Figure 4, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
 | Figure 5, stated and logged control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
 | Table 8, acceptance by utility label | `rq2_acceptance_by_utility.csv` |
+| Section 5.2, stacked bar figure of outcomes by utility label (`figures/fig_utility_outcomes`) | `rq2_outcomes_by_utility.csv` |
 | Table 9 and Section 5.2, acceptance at the request and participant levels, with and without bulk acceptance | `rq2_selectivity.csv`, `rq2_bulk_and_breaking.csv` |
 | Section 5.2, acceptance by destination for requests where the explanation panel was opened | `rq2_by_destination_and_panel.csv` |
 | Section 5.2, undecided suggestions and ways of exercising control other than Dismiss | `rq2_other_control.csv` |
 | Figure 6 and Section 5.3 (RQ3) | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
-| Section 5.3, expectation about processing by comfort with text being sent | `rq3_expectation_by_comfort.csv` |
+| Section 5.3, expectation about processing by comfort with text being sent, and the branching figure (`figures/fig_expectation_comfort_tree`) | `rq3_expectation_by_comfort.csv` |
 | Section 5.3, what reached the assistant: new exposures, repeated sends, requests without an accepted suggestion | `rq3_exposure_requests.csv`, `rq3_exposure_summary.csv` |
 | Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
 | Figure 7 and Section 5.4 (RQ4) | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |

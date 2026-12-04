@@ -399,6 +399,21 @@ def main(root, out):
          + f"Requests showing two or more suggestions: {len(rq)}; all accepted {int((rq.acc == rq.n).sum())}, none accepted {int((rq.acc == 0).sum())}, "
          f"some accepted {int(((rq.acc > 0) & (rq.acc < rq.n)).sum())}.")
 
+    # Outcome of displayed suggestions by utility label, with accepted suggestions split by how they were accepted.
+    so = split(r)
+    so["kind"] = np.where(so.notp == 1, "Reduces or breaks utility", "Preserves utility")
+    so["result"] = np.select([so.outcome.eq("accepted") & so.action_source.eq("individual"),
+                              so.outcome.eq("accepted"), so.outcome.eq("dismissed")],
+                             ["accepted_individually", "accepted_in_bulk", "dismissed"], "left_undecided")
+    ou = pd.crosstab(so.kind, so.result).reindex(columns=["accepted_individually", "accepted_in_bulk", "dismissed", "left_undecided"],
+                                                 fill_value=0)
+    ou.insert(0, "displayed", ou.sum(axis=1))
+    for c in ["accepted_individually", "accepted_in_bulk", "dismissed", "left_undecided"]:
+        ou[c + "_pct"] = (100 * ou[c] / ou.displayed).round(1)
+    save(ou.reset_index().rename(columns={"kind": "replacement"}), "rq2_outcomes_by_utility",
+         "RQ2: outcome of displayed suggestions by utility label",
+         "Labels the two annotators agree on; the disputed rule is excluded. Left undecided: unresolved, invalidated or pending.")
+
     # Request and participant levels, for all requests and without the requests in which Apply All was used.
     def by_request(x):
         g = x.groupby("attempt_id").agg(pid=("pid", "first"), n=("accepted", "size"), acc=("accepted", "sum"))
@@ -513,7 +528,8 @@ def main(root, out):
                  "neutral": int((x[m].cf_backend == 3).sum()), "comfortable": int((x[m].cf_backend >= 4).sum()), "n": int(m.sum())}
                 for lab, m in groups]
 
-    save(pd.DataFrame(expect_rows(rq, "Requesters (sent text)") + expect_rows(D, "All participants")), "rq3_expectation_by_comfort",
+    save(pd.DataFrame(expect_rows(rq, "Requesters (sent text)") + expect_rows(D[~D.requester], "Non-requesters")
+                      + expect_rows(D, "All participants")), "rq3_expectation_by_comfort",
          "RQ3: expectation about processing by comfort with text being sent to the backend",
          "Expectation items: 4-5 = probably or definitely yes, 3 = not sure, 1-2 = probably or definitely not. Comfort: 1-2 uncomfortable, "
          "3 neutral, 4-5 comfortable.")
