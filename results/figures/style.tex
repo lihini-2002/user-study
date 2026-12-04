@@ -1,0 +1,11 @@
+% Shared style of the diagram figures: the colours and Helvetica-style font
+% of the introductory data-flow figure.
+\definecolor{figblue}{HTML}{2166AC}\definecolor{figbluefill}{HTML}{E2EEF9}
+\definecolor{figred}{HTML}{BE2823}\definecolor{figredfill}{HTML}{FCE2DE}
+\definecolor{figgrey}{HTML}{6E6E6E}\definecolor{figgreyfill}{HTML}{E2E2E2}
+\tikzset{
+  every node/.style={font=\fontsize{6.4}{7.6}\selectfont, inner sep=0pt},
+  box/.style={draw=figblue, fill=figbluefill, line width=0.8pt, rounded corners=1.5pt,
+              rectangle, align=center, inner sep=2pt},
+  flow/.style={-{Stealth[length=3.6pt, width=3pt]}, line width=0.6pt},
+}
