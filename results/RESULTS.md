@@ -79,6 +79,31 @@ Stated control: {'Tool recommends, I decide': 47, 'I decide without recommendati
 
 Within participants with suggestions on all three destinations (n = 22): mean acceptance social 0.65, chatbot 0.63, search 0.75; Friedman chi2 = 4.19, p = 0.123. GEE (logit, participant clusters), odds ratios versus social: chatbot 0.71 (p = 0.221), search 1.29 (p = 0.511).
 
+## RQ2: acceptance by destination, by whether the explanation panel was opened
+
+| panel      | destination   |   requests |   participants | accepted_of_displayed   |   odds_ratio_vs_social |   ci_low |   ci_high |
+|:-----------|:--------------|-----------:|---------------:|:------------------------|-----------------------:|---------:|----------:|
+| opened     | social        |         14 |             13 | 23/51 (45.1%)           |                        |          |           |
+| opened     | chatbot       |         24 |             15 | 27/84 (32.1%)           |                  0.790 |    0.310 |     1.990 |
+| opened     | search        |         16 |             16 | 30/63 (47.6%)           |                  0.750 |    0.220 |     2.510 |
+| not opened | social        |         32 |             23 | 79/128 (61.7%)          |                        |          |           |
+| not opened | chatbot       |         31 |             20 | 69/110 (62.7%)          |                  0.960 |    0.440 |     2.090 |
+| not opened | search        |         18 |             18 | 58/74 (78.4%)           |                  1.610 |    0.590 |     4.440 |
+
+Panel opened in 54 of 135 requests. Participants by number of websites on which they opened it: 1 website(s): 12, 2 website(s): 7, 3 website(s): 6. Acceptance with the panel opened 80/198 (40.4%), not opened 206/312 (66.0%); odds ratio 0.40 (0.13-1.18). Website, task, score and anonymisation level vary together, so these figures do not isolate the risk score.
+
+## RQ2: ways of exercising control other than Dismiss
+
+| measure                                                                          | value                                         |
+|:---------------------------------------------------------------------------------|:----------------------------------------------|
+| Never requested suggestions                                                      | 13/50 (26.0%)                                 |
+| Requesters who saw flagged text on at least one website without requesting there | 13/37 (35.1%)                                 |
+| Suggestions left without a decision                                              | 212 suggestions, 57 requests, 29 participants |
+| ... still open when the participant left the page (unresolved)                   | 136 suggestions, 35 requests, 18 participants |
+| ... invalidated because the participant edited the text                          | 62 suggestions, 19 requests, 15 participants  |
+| ... no recorded end (pending)                                                    | 14 suggestions, 3 requests, 3 participants    |
+| Participants who dismissed at least one suggestion                               | 3/37 (8.1%)                                   |
+
 ## RQ2: agreement between the two annotators on the 21 replacement rules
 
 | dimension                                    |   rules |   same_label |   cohen_kappa | labels_author             | labels_non_author         |
@@ -213,6 +238,50 @@ Breaking: the two rules both annotators labelled B (destination in the social po
 | ... later comfortable                                              | 14/37 (37.8%) |
 | ... had expected mostly local processing                           | 29/37 (78.4%) |
 | Accepted at least one suggestion, later uncomfortable with backend | 13/29 (44.8%) |
+
+## RQ3: expectation about processing by comfort with text being sent to the backend
+
+| scope                  | expectation                                                                        |   uncomfortable |   neutral |   comfortable |   n |
+|:-----------------------|:-----------------------------------------------------------------------------------|----------------:|----------:|--------------:|----:|
+| Requesters (sent text) | Local processing expected, external sending not expected                           |               7 |         4 |             6 |  17 |
+| Requesters (sent text) | ... of whom answered that external sending would probably or definitely not happen |               3 |         1 |             4 |   8 |
+| Requesters (sent text) | ... of whom were not sure about external sending                                   |               4 |         3 |             2 |   9 |
+| Requesters (sent text) | Any other answer                                                                   |               8 |         4 |             8 |  20 |
+| Requesters (sent text) | ... of whom expected some information to be sent externally                        |               6 |         2 |             7 |  15 |
+| Requesters (sent text) | All                                                                                |              15 |         8 |            14 |  37 |
+| All participants       | Local processing expected, external sending not expected                           |              10 |         6 |             8 |  24 |
+| All participants       | ... of whom answered that external sending would probably or definitely not happen |               6 |         1 |             5 |  12 |
+| All participants       | ... of whom were not sure about external sending                                   |               4 |         5 |             3 |  12 |
+| All participants       | Any other answer                                                                   |               8 |         6 |            12 |  26 |
+| All participants       | ... of whom expected some information to be sent externally                        |               6 |         4 |             9 |  19 |
+| All participants       | All                                                                                |              18 |        12 |            20 |  50 |
+
+Expectation items: 4-5 = probably or definitely yes, 3 = not sure, 1-2 = probably or definitely not. Comfort: 1-2 uncomfortable, 3 neutral, 4-5 comfortable.
+
+## RQ3: what followed each transfer of text to the assistant
+
+| requests                         |   all |   new_exposures |   repeated_sends |
+|:---------------------------------|------:|----------------:|-----------------:|
+| All requests                     |   135 |              98 |               37 |
+| At least one suggestion accepted |    85 |              65 |               20 |
+| No suggestion accepted           |    50 |              33 |               17 |
+| ... text then edited by hand     |    12 |               9 |                3 |
+| ... neither accepted nor edited  |    38 |              24 |               14 |
+
+The text of a field is recorded only when suggestions are requested, so the final text is unknown and these figures do not measure what a destination website would have received.
+
+## RQ3: information reaching the assistant without a visible change to the text
+
+| measure                                                                   | value           | note                                                                         |
+|:--------------------------------------------------------------------------|:----------------|:-----------------------------------------------------------------------------|
+| Requests that ended without an accepted suggestion                        | 50/135 (37.0%)  | 27 participants                                                              |
+| ... with neither an acceptance nor a manual edit                          | 38/135 (28.1%)  | 20 participants                                                              |
+| Participants who sent text and never accepted a suggestion                | 8/37 (21.6%)    | 21 requests, 86 suggestions shown, 2 edited by hand, 0 dismissals            |
+| Displayed suggestions applied                                             | 286/510 (56.1%) |                                                                              |
+| New exposures (first request for a piece of persona content)              | 98              | trip post: 36; bank notification: 33; health query: 29                       |
+| Repeated sends of content already sent                                    | 37              | 20 participants; 31 concern the trip post, 15 of them in the caption request |
+| New exposures with no suggestion accepted in any request for that content | 29/98 (29.6%)   | 18 participants                                                              |
+| ... and no manual edit either                                             | 23/98 (23.5%)   | 14 participants                                                              |
 
 ## RQ4: scale reliability
 

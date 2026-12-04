@@ -1,0 +1,13 @@
+scope,expectation,uncomfortable,neutral,comfortable,n
+Requesters (sent text),"Local processing expected, external sending not expected",7,4,6,17
+Requesters (sent text),... of whom answered that external sending would probably or definitely not happen,3,1,4,8
+Requesters (sent text),... of whom were not sure about external sending,4,3,2,9
+Requesters (sent text),Any other answer,8,4,8,20
+Requesters (sent text),... of whom expected some information to be sent externally,6,2,7,15
+Requesters (sent text),All,15,8,14,37
+All participants,"Local processing expected, external sending not expected",10,6,8,24
+All participants,... of whom answered that external sending would probably or definitely not happen,6,1,5,12
+All participants,... of whom were not sure about external sending,4,5,3,12
+All participants,Any other answer,8,6,12,26
+All participants,... of whom expected some information to be sent externally,6,4,9,19
+All participants,All,18,12,20,50
