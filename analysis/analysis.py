@@ -291,6 +291,53 @@ def main(root, out):
          f"GEE (logit, participant clusters), odds ratios versus social: chatbot {np.exp(gee_site.params.iloc[1]):.2f} "
          f"(p = {gee_site.pvalues.iloc[1]:.3f}), search {np.exp(gee_site.params.iloc[2]):.2f} (p = {gee_site.pvalues.iloc[2]:.3f}).")
 
+    # Acceptance by destination, separately for requests in which the explanation panel (the only place the
+    # risk score is shown) was opened. No resampling here, so the random stream of later sections is unchanged.
+    opened_ids = set(a[a.explanation_open_count > 0].attempt_id)
+    rp = r.assign(acc=r.accepted.astype(int), panel=r.attempt_id.isin(opened_ids))
+    rows = []
+    for lab, x in [("opened", rp[rp.panel]), ("not opened", rp[~rp.panel])]:
+        g = smf.gee("acc ~ C(site, Treatment('social'))", "pid", x, family=sm.families.Binomial(),
+                    cov_struct=sm.cov_struct.Exchangeable()).fit()
+        ci = np.exp(g.conf_int())
+        for i, site in enumerate(["social", "chatbot", "search"]):
+            y = x[x.site == site]
+            rows.append({"panel": lab, "destination": site, "requests": y.attempt_id.nunique(), "participants": y.pid.nunique(),
+                         "accepted_of_displayed": pct(int(y.acc.sum()), len(y)),
+                         "odds_ratio_vs_social": "" if i == 0 else round(float(np.exp(g.params.iloc[i])), 2),
+                         "ci_low": "" if i == 0 else round(float(ci.iloc[i, 0]), 2),
+                         "ci_high": "" if i == 0 else round(float(ci.iloc[i, 1]), 2)})
+    g = smf.gee("acc ~ panel", "pid", rp.assign(panel=rp.panel.astype(int)), family=sm.families.Binomial(),
+                cov_struct=sm.cov_struct.Exchangeable()).fit()
+    ci = np.exp(g.conf_int().loc["panel"])
+    nsites = a[a.attempt_id.isin(opened_ids)].groupby("pid").site.nunique().value_counts().sort_index()
+    save(pd.DataFrame(rows), "rq2_by_destination_and_panel", "RQ2: acceptance by destination, by whether the explanation panel was opened",
+         f"Panel opened in {len(opened_ids)} of {len(a)} requests. Participants by number of websites on which they opened it: "
+         f"{', '.join(f'{k} website(s): {v}' for k, v in nsites.items())}. Acceptance with the panel opened "
+         f"{pct(int(rp[rp.panel].acc.sum()), int(rp.panel.sum()))}, not opened {pct(int(rp[~rp.panel].acc.sum()), int((~rp.panel).sum()))}; "
+         f"odds ratio {np.exp(g.params['panel']):.2f} ({ci.iloc[0]:.2f}-{ci.iloc[1]:.2f}). Website, task, score and anonymisation level "
+         "vary together, so these figures do not isolate the risk score.")
+
+    # Ways of exercising control other than Dismiss.
+    flagged = w.groupby(["pid", "site"]).size().unstack(fill_value=0) > 0
+    asked = a.groupby(["pid", "site"]).size().unstack(fill_value=0).reindex(index=flagged.index, columns=flagged.columns, fill_value=0) > 0
+    skipped = (flagged & ~asked).any(axis=1) & asked.any(axis=1)
+    und = r[~r.explicit]
+
+    def und_row(label, x):
+        return (label, f"{len(x)} suggestions, {x.attempt_id.nunique()} requests, {x.pid.nunique()} participants")
+
+    oc_tab = pd.DataFrame([
+        ("Never requested suggestions", pct(int((~D.requester).sum()), len(D))),
+        ("Requesters who saw flagged text on at least one website without requesting there", pct(int(skipped.sum()), int(D.requester.sum()))),
+        und_row("Suggestions left without a decision", und),
+        und_row("... still open when the participant left the page (unresolved)", und[und.outcome == "unresolved"]),
+        und_row("... invalidated because the participant edited the text", und[und.outcome == "invalidated"]),
+        und_row("... no recorded end (pending)", und[und.outcome == "pending"]),
+        ("Participants who dismissed at least one suggestion", pct(r[r.outcome == "dismissed"].pid.nunique(), int(D.requester.sum()))),
+    ], columns=["measure", "value"])
+    save(oc_tab, "rq2_other_control", "RQ2: ways of exercising control other than Dismiss")
+
     ids = sorted(la)
     ag = []
     for dim in ["privacy", "utility"]:
@@ -452,6 +499,72 @@ def main(root, out):
         ("Accepted at least one suggestion, later uncomfortable with backend", pct(int((acc_p.cf_backend <= 2).sum()), len(acc_p))),
     ], columns=["measure", "value"])
     save(rq3, "rq3_necessity_and_prior_transmission", "RQ3: necessity, expectations and transmission before disclosure")
+
+    # Expectation (before the disclosure) against comfort with text being sent (after it).
+    def expect_rows(x, scope):
+        loc = x.e_local >= 4
+        groups = [("Local processing expected, external sending not expected", loc & (x.e_ext <= 3)),
+                  ("... of whom answered that external sending would probably or definitely not happen", loc & (x.e_ext <= 2)),
+                  ("... of whom were not sure about external sending", loc & (x.e_ext == 3)),
+                  ("Any other answer", ~(loc & (x.e_ext <= 3))),
+                  ("... of whom expected some information to be sent externally", x.e_ext >= 4),
+                  ("All", pd.Series(True, index=x.index))]
+        return [{"scope": scope, "expectation": lab, "uncomfortable": int((x[m].cf_backend <= 2).sum()),
+                 "neutral": int((x[m].cf_backend == 3).sum()), "comfortable": int((x[m].cf_backend >= 4).sum()), "n": int(m.sum())}
+                for lab, m in groups]
+
+    save(pd.DataFrame(expect_rows(rq, "Requesters (sent text)") + expect_rows(D, "All participants")), "rq3_expectation_by_comfort",
+         "RQ3: expectation about processing by comfort with text being sent to the backend",
+         "Expectation items: 4-5 = probably or definitely yes, 3 = not sure, 1-2 = probably or definitely not. Comfort: 1-2 uncomfortable, "
+         "3 neutral, 4-5 comfortable.")
+
+    # What reached the assistant. Every request sends the text of the field. A new exposure is a participant's first
+    # request for one of the three pieces of persona content; a repeated send is a later request for content already sent.
+    content = {"social_post": "trip post", "chat_caption": "trip post", "chat_health": "health query",
+               "search_bank": "bank notification", "chat_other": "bank notification"}
+    per = r.groupby("attempt_id").agg(shown=("accepted", "size"), acc=("accepted", "sum"),
+                                      inval=("outcome", lambda s: int((s == "invalidated").sum())))
+    e = a.merge(per, left_on="attempt_id", right_index=True, how="left").fillna({"shown": 0, "acc": 0, "inval": 0})
+    e["content"] = e.task.map(content).fillna("unknown")
+    e = e.sort_values(["pid", "requested_at"])
+    e["new"] = e.groupby(["pid", "content"]).cumcount() == 0
+    e["edit"] = (e.inval > 0) | (e.end_reason == "edited")
+
+    def exposure_row(label, m):
+        return {"requests": label, "all": int(m.sum()), "new_exposures": int((m & e.new).sum()), "repeated_sends": int((m & ~e.new).sum())}
+
+    save(pd.DataFrame([exposure_row("All requests", pd.Series(True, index=e.index)),
+                       exposure_row("At least one suggestion accepted", e.acc > 0),
+                       exposure_row("No suggestion accepted", e.acc == 0),
+                       exposure_row("... text then edited by hand", (e.acc == 0) & e.edit),
+                       exposure_row("... neither accepted nor edited", (e.acc == 0) & ~e.edit)]),
+         "rq3_exposure_requests", "RQ3: what followed each transfer of text to the assistant",
+         "The text of a field is recorded only when suggestions are requested, so the final text is unknown and these figures do not "
+         "measure what a destination website would have received.")
+
+    unit = e.groupby(["pid", "content"]).agg(acc=("acc", "sum"), edit=("edit", "any")).reset_index()
+    never = e.groupby("pid").acc.sum()
+    nev = e[e.pid.isin(never[never == 0].index)]
+    rep = e[~e.new]
+    no_acc = e[e.acc == 0]
+    ex_tab = pd.DataFrame([
+        ("Requests that ended without an accepted suggestion", pct(len(no_acc), len(e)), f"{no_acc.pid.nunique()} participants"),
+        ("... with neither an acceptance nor a manual edit", pct(int((~no_acc.edit).sum()), len(e)), f"{no_acc[~no_acc.edit].pid.nunique()} participants"),
+        ("Participants who sent text and never accepted a suggestion", pct(int((never == 0).sum()), len(never)),
+         f"{len(nev)} requests, {int(nev.shown.sum())} suggestions shown, {nev[nev.edit].pid.nunique()} edited by hand, "
+         f"{int((r[r.pid.isin(nev.pid)].outcome == 'dismissed').sum())} dismissals"),
+        ("Displayed suggestions applied", pct(int(r.accepted.sum()), len(r)), ""),
+        ("New exposures (first request for a piece of persona content)", str(int(e.new.sum())),
+         "; ".join(f"{k}: {v}" for k, v in e[e.new].content.value_counts().items())),
+        ("Repeated sends of content already sent", str(len(rep)),
+         f"{rep.pid.nunique()} participants; {int((rep.content == 'trip post').sum())} concern the trip post, "
+         f"{int((rep.task == 'chat_caption').sum())} of them in the caption request"),
+        ("New exposures with no suggestion accepted in any request for that content", pct(int((unit.acc == 0).sum()), len(unit)),
+         f"{unit[unit.acc == 0].pid.nunique()} participants"),
+        ("... and no manual edit either", pct(int(((unit.acc == 0) & ~unit.edit).sum()), len(unit)),
+         f"{unit[(unit.acc == 0) & ~unit.edit].pid.nunique()} participants"),
+    ], columns=["measure", "value", "note"])
+    save(ex_tab, "rq3_exposure_summary", "RQ3: information reaching the assistant without a visible change to the text")
 
     # ---- RQ4 ---------------------------------------------------------------
     rel = pd.DataFrame([{"scale": COMPOSITE_LABELS[k], "items": len(v), "cronbach_alpha": cronbach(D[v]),
