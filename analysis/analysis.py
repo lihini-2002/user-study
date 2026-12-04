@@ -597,6 +597,42 @@ def main(root, out):
     save(reg, "rq4_adoption_regression", "RQ4: adoption intent regressed on all five constructs",
          f"Ordinary least squares on standardised scale scores, n = {len(d)}, R2 = {r2:.2f}. Intervals are bootstrap percentile intervals.")
 
+    # Sensitivity of the comfort-adoption association to how the comfort scale is composed. The six-item scale
+    # includes two judgements of the access (necessary, reasonable) that are not comfort ratings. The six-item row
+    # repeats the main results above; the other rows use a separate generator so that the random stream of the
+    # sections above and below is unchanged.
+    rng_s = np.random.default_rng(SEED + 1)
+    main = rows[0]
+    req = D.requester
+    sens = [{"comfort_scale": "Six items (scale used in the main analysis)", "items": len(COMPOSITES["DATA"]),
+             "cronbach_alpha": cronbach(D[COMPOSITES["DATA"]]), "n": main["n"],
+             "rho_with_adoption_scale": main["rho_with_adoption_scale"], "ci_low": main["ci_low"], "ci_high": main["ci_high"],
+             "rho_with_willingness_item": main["rho_with_willingness_item"], "item_ci_low": main["item_ci_low"],
+             "item_ci_high": main["item_ci_high"], "rho_requesters_only": spearmanr(D.DATA[req], D.ADOPT[req]).statistic,
+             "std_beta_in_regression": b[0], "beta_ci_low": np.percentile(boots[:, 0], 2.5),
+             "beta_ci_high": np.percentile(boots[:, 0], 97.5), "regression_r2": r2}]
+    others = ["UNDER", "BURDEN", "CONTROL", "CONCERN"]
+    for lab, items in [("Direct comfort: three specific items and overall comfort", ["cf_read", "cf_backend", "cf_meta", "cf_overall"]),
+                       ("Direct comfort: three specific items", ["cf_read", "cf_backend", "cf_meta"]),
+                       ("Access judged necessary and reasonable (the two excluded items)", ["a_necessary", "a_reasonable"])]:
+        sc = D[items].mean(axis=1)
+        rho, lo, hi, nn = boot_spearman(sc, D.ADOPT, rng_s)
+        rho_w, lo_w, hi_w, _ = boot_spearman(sc, D.w_use, rng_s)
+        dd = D[["ADOPT"] + others].assign(C=sc).dropna().reset_index(drop=True)
+        bs, r2s = std_betas(dd, "ADOPT", ["C"] + others)
+        bb = np.array([std_betas(dd.iloc[rng_s.integers(0, len(dd), len(dd))], "ADOPT", ["C"] + others)[0][0] for _ in range(N_BOOT)])
+        sens.append({"comfort_scale": lab, "items": len(items), "cronbach_alpha": cronbach(D[items]), "n": nn,
+                     "rho_with_adoption_scale": rho, "ci_low": lo, "ci_high": hi,
+                     "rho_with_willingness_item": rho_w, "item_ci_low": lo_w, "item_ci_high": hi_w,
+                     "rho_requesters_only": spearmanr(sc[req], D.ADOPT[req]).statistic,
+                     "std_beta_in_regression": bs[0], "beta_ci_low": np.percentile(bb, 2.5), "beta_ci_high": np.percentile(bb, 97.5),
+                     "regression_r2": r2s})
+    save(pd.DataFrame(sens), "rq4_comfort_scale_sensitivity",
+         "RQ4: comfort-adoption association under different compositions of the comfort scale",
+         "Spearman correlations with bootstrap 95% intervals. The regression replaces the six-item scale with the scale in each row and "
+         "keeps the other four predictors. All ratings come from the same post-use questionnaire, after the disclosure, so the "
+         "association may partly reflect a general attitude towards the assistant; it is not evidence that comfort causes adoption.")
+
     bk = pd.cut(D.cf_backend, [0, 2, 3, 5], labels=["Uncomfortable", "Neutral", "Comfortable"])
     wk = pd.cut(D.w_use, [0, 2, 3, 5], labels=["Unwilling", "Neutral", "Willing"])
     save(pd.crosstab(bk, wk).reset_index().rename(columns={"cf_backend": "comfort_text_sent_to_backend"}),

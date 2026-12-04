@@ -34,6 +34,7 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Section 5.3, what reached the assistant: new exposures, repeated sends, requests without an accepted suggestion | `rq3_exposure_requests.csv`, `rq3_exposure_summary.csv` |
 | Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
 | Figure 7 and Section 5.4 (RQ4) | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
+| Section 5.4, comfort-adoption association under different compositions of the comfort scale | `rq4_comfort_scale_sensitivity.csv` |
 | Table 10 and Section 5.5, requesters and non-requesters | `appendix_survey_by_group.csv` |
 
 ## Running the code (with access to the data)

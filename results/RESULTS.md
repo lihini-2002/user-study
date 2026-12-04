@@ -321,6 +321,17 @@ The text of a field is recorded only when suggestions are requested, so the fina
 
 Ordinary least squares on standardised scale scores, n = 50, R2 = 0.62. Intervals are bootstrap percentile intervals.
 
+## RQ4: comfort-adoption association under different compositions of the comfort scale
+
+| comfort_scale                                                   |   items |   cronbach_alpha |   n |   rho_with_adoption_scale |   ci_low |   ci_high |   rho_with_willingness_item |   item_ci_low |   item_ci_high |   rho_requesters_only |   std_beta_in_regression |   beta_ci_low |   beta_ci_high |   regression_r2 |
+|:----------------------------------------------------------------|--------:|-----------------:|----:|--------------------------:|---------:|----------:|----------------------------:|--------------:|---------------:|----------------------:|-------------------------:|--------------:|---------------:|----------------:|
+| Six items (scale used in the main analysis)                     |       6 |            0.891 |  50 |                     0.710 |    0.520 |     0.839 |                       0.668 |         0.462 |          0.813 |                 0.657 |                    0.700 |         0.491 |          0.886 |           0.623 |
+| Direct comfort: three specific items and overall comfort        |       4 |            0.861 |  50 |                     0.662 |    0.452 |     0.808 |                       0.654 |         0.448 |          0.798 |                 0.613 |                    0.630 |         0.393 |          0.831 |           0.568 |
+| Direct comfort: three specific items                            |       3 |            0.826 |  50 |                     0.604 |    0.369 |     0.778 |                       0.605 |         0.386 |          0.773 |                 0.544 |                    0.586 |         0.321 |          0.798 |           0.524 |
+| Access judged necessary and reasonable (the two excluded items) |       2 |            0.835 |  50 |                     0.639 |    0.419 |     0.815 |                       0.528 |         0.249 |          0.746 |                 0.606 |                    0.633 |         0.398 |          0.828 |           0.558 |
+
+Spearman correlations with bootstrap 95% intervals. The regression replaces the six-item scale with the scale in each row and keeps the other four predictors. All ratings come from the same post-use questionnaire, after the disclosure, so the association may partly reflect a general attitude towards the assistant; it is not evidence that comfort causes adoption.
+
 ## RQ4: willingness by comfort with text sent to the backend
 
 | comfort_text_sent_to_backend   |   Unwilling |   Neutral |   Willing |
