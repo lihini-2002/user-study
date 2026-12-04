@@ -8,8 +8,8 @@ Anonymous artifact for review. It contains the study materials, the replacement 
 | --- | --- |
 | `materials/` | The full survey instrument, including the three persona and task scripts, the guide shown before the tasks, and the disclosure text. |
 | `coding/` | Codebook, practice items, blank sheet and the two annotators' sheets for the replacement coding. |
-| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (Figures 4 to 7), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
-| `results/` | `RESULTS.md` (readable summary), `tables/` (one CSV per analysis), `figures/` (PDF and PNG). |
+| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (the bar graphs, in the style of the paper's introductory figure; needs `pdflatex` for the exact font) and `figures_legacy.py` (the correlates figure), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
+| `results/` | `RESULTS.md` (readable summary), `tables/` (one CSV per analysis), `figures/` (PDF and PNG; the branching figure `fig_expectation_comfort_tree` as PDF with its TikZ source, built with `standalone.tex` and `style.tex`). |
 
 ## What is not included, and why
 

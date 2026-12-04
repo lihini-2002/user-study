@@ -1,0 +1,11 @@
+% Builds one diagram figure:  pdflatex -jobname=<name> "\def\figname{<name>}\input{standalone}"
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\input{style}
+\begin{document}
+\input{\figname}
+\end{document}
