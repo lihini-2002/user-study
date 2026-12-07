@@ -1,0 +1,6 @@
+requests,all,first_transmissions,repeated_transmissions
+All requests,135,98,37
+At least one suggestion accepted,85,65,20
+No suggestion accepted,50,33,17
+... manual edit recorded,12,9,3
+... no manual edit recorded,38,24,14

@@ -259,53 +259,53 @@ Breaking: the two rules both annotators labelled B (destination in the social po
 
 ## RQ3: expectation about processing by comfort with text being sent to the backend
 
-| scope                  | expectation                                                                        |   uncomfortable |   neutral |   comfortable |   n |
-|:-----------------------|:-----------------------------------------------------------------------------------|----------------:|----------:|--------------:|----:|
-| Requesters (sent text) | Local processing expected, external sending not expected                           |               7 |         4 |             6 |  17 |
-| Requesters (sent text) | ... of whom answered that external sending would probably or definitely not happen |               3 |         1 |             4 |   8 |
-| Requesters (sent text) | ... of whom were not sure about external sending                                   |               4 |         3 |             2 |   9 |
-| Requesters (sent text) | Any other answer                                                                   |               8 |         4 |             8 |  20 |
-| Requesters (sent text) | ... of whom expected some information to be sent externally                        |               6 |         2 |             7 |  15 |
-| Requesters (sent text) | All                                                                                |              15 |         8 |            14 |  37 |
-| Non-requesters         | Local processing expected, external sending not expected                           |               3 |         2 |             2 |   7 |
-| Non-requesters         | ... of whom answered that external sending would probably or definitely not happen |               3 |         0 |             1 |   4 |
-| Non-requesters         | ... of whom were not sure about external sending                                   |               0 |         2 |             1 |   3 |
-| Non-requesters         | Any other answer                                                                   |               0 |         2 |             4 |   6 |
-| Non-requesters         | ... of whom expected some information to be sent externally                        |               0 |         2 |             2 |   4 |
-| Non-requesters         | All                                                                                |               3 |         4 |             6 |  13 |
-| All participants       | Local processing expected, external sending not expected                           |              10 |         6 |             8 |  24 |
-| All participants       | ... of whom answered that external sending would probably or definitely not happen |               6 |         1 |             5 |  12 |
-| All participants       | ... of whom were not sure about external sending                                   |               4 |         5 |             3 |  12 |
-| All participants       | Any other answer                                                                   |               8 |         6 |            12 |  26 |
-| All participants       | ... of whom expected some information to be sent externally                        |               6 |         4 |             9 |  19 |
-| All participants       | All                                                                                |              18 |        12 |            20 |  50 |
+| scope                  | expectation                                                           |   uncomfortable |   neutral |   comfortable |   n |
+|:-----------------------|:----------------------------------------------------------------------|----------------:|----------:|--------------:|----:|
+| Requesters (sent text) | Local expected; external uncertain or unexpected                      |               7 |         4 |             6 |  17 |
+| Requesters (sent text) | ... of whom external unexpected (answered probably or definitely not) |               3 |         1 |             4 |   8 |
+| Requesters (sent text) | ... of whom external uncertain (answered not sure)                    |               4 |         3 |             2 |   9 |
+| Requesters (sent text) | Any other answer                                                      |               8 |         4 |             8 |  20 |
+| Requesters (sent text) | ... of whom expected some information to be sent externally           |               6 |         2 |             7 |  15 |
+| Requesters (sent text) | All                                                                   |              15 |         8 |            14 |  37 |
+| Non-requesters         | Local expected; external uncertain or unexpected                      |               3 |         2 |             2 |   7 |
+| Non-requesters         | ... of whom external unexpected (answered probably or definitely not) |               3 |         0 |             1 |   4 |
+| Non-requesters         | ... of whom external uncertain (answered not sure)                    |               0 |         2 |             1 |   3 |
+| Non-requesters         | Any other answer                                                      |               0 |         2 |             4 |   6 |
+| Non-requesters         | ... of whom expected some information to be sent externally           |               0 |         2 |             2 |   4 |
+| Non-requesters         | All                                                                   |               3 |         4 |             6 |  13 |
+| All participants       | Local expected; external uncertain or unexpected                      |              10 |         6 |             8 |  24 |
+| All participants       | ... of whom external unexpected (answered probably or definitely not) |               6 |         1 |             5 |  12 |
+| All participants       | ... of whom external uncertain (answered not sure)                    |               4 |         5 |             3 |  12 |
+| All participants       | Any other answer                                                      |               8 |         6 |            12 |  26 |
+| All participants       | ... of whom expected some information to be sent externally           |               6 |         4 |             9 |  19 |
+| All participants       | All                                                                   |              18 |        12 |            20 |  50 |
 
 Expectation items: 4-5 = probably or definitely yes, 3 = not sure, 1-2 = probably or definitely not. Comfort: 1-2 uncomfortable, 3 neutral, 4-5 comfortable.
 
 ## RQ3: what followed each transfer of text to the assistant
 
-| requests                         |   all |   new_exposures |   repeated_sends |
-|:---------------------------------|------:|----------------:|-----------------:|
-| All requests                     |   135 |              98 |               37 |
-| At least one suggestion accepted |    85 |              65 |               20 |
-| No suggestion accepted           |    50 |              33 |               17 |
-| ... text then edited by hand     |    12 |               9 |                3 |
-| ... neither accepted nor edited  |    38 |              24 |               14 |
+| requests                         |   all |   first_transmissions |   repeated_transmissions |
+|:---------------------------------|------:|----------------------:|-------------------------:|
+| All requests                     |   135 |                    98 |                       37 |
+| At least one suggestion accepted |    85 |                    65 |                       20 |
+| No suggestion accepted           |    50 |                    33 |                       17 |
+| ... manual edit recorded         |    12 |                     9 |                        3 |
+| ... no manual edit recorded      |    38 |                    24 |                       14 |
 
-The text of a field is recorded only when suggestions are requested, so the final text is unknown and these figures do not measure what a destination website would have received.
+First transmission: a participant's first request for a content item; repeated transmission: a later request for an item already sent. Manual edits are those recorded while the suggestions were open. The text of a field is recorded only when suggestions are requested, so the final text was not captured and these figures do not measure what a destination website would have received.
 
-## RQ3: information reaching the assistant without a visible change to the text
+## RQ3: text sent to the assistant without an accepted suggestion
 
-| measure                                                                   | value           | note                                                                         |
-|:--------------------------------------------------------------------------|:----------------|:-----------------------------------------------------------------------------|
-| Requests that ended without an accepted suggestion                        | 50/135 (37.0%)  | 27 participants                                                              |
-| ... with neither an acceptance nor a manual edit                          | 38/135 (28.1%)  | 20 participants                                                              |
-| Participants who sent text and never accepted a suggestion                | 8/37 (21.6%)    | 21 requests, 86 suggestions shown, 2 edited by hand, 0 dismissals            |
-| Displayed suggestions applied                                             | 286/510 (56.1%) |                                                                              |
-| New exposures (first request for a piece of persona content)              | 98              | trip post: 36; bank notification: 33; health query: 29                       |
-| Repeated sends of content already sent                                    | 37              | 20 participants; 31 concern the trip post, 15 of them in the caption request |
-| New exposures with no suggestion accepted in any request for that content | 29/98 (29.6%)   | 18 participants                                                              |
-| ... and no manual edit either                                             | 23/98 (23.5%)   | 14 participants                                                              |
+| measure                                                                     | value           | note                                                                         |
+|:----------------------------------------------------------------------------|:----------------|:-----------------------------------------------------------------------------|
+| Requests that ended without an accepted suggestion                          | 50/135 (37.0%)  | 27 participants                                                              |
+| ... with neither an acceptance nor a manual edit                            | 38/135 (28.1%)  | 20 participants                                                              |
+| Participants who sent text and never accepted a suggestion                  | 8/37 (21.6%)    | 21 requests, 86 suggestions shown, 2 edited by hand, 0 dismissals            |
+| Displayed suggestions applied                                               | 286/510 (56.1%) |                                                                              |
+| First transmissions of each content item                                    | 98              | trip post: 36; bank notification: 33; health query: 29                       |
+| Repeated transmissions of a content item already sent                       | 37              | 20 participants; 31 concern the trip post, 15 of them in the caption request |
+| Content items sent with no suggestion accepted in any request for that item | 29/98 (29.6%)   | 18 participants                                                              |
+| ... and no manual edit recorded either                                      | 23/98 (23.5%)   | 14 participants                                                              |
 
 ## RQ4: scale reliability
 

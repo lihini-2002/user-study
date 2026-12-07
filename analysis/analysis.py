@@ -537,9 +537,9 @@ def main(root, out):
     # Expectation (before the disclosure) against comfort with text being sent (after it).
     def expect_rows(x, scope):
         loc = x.e_local >= 4
-        groups = [("Local processing expected, external sending not expected", loc & (x.e_ext <= 3)),
-                  ("... of whom answered that external sending would probably or definitely not happen", loc & (x.e_ext <= 2)),
-                  ("... of whom were not sure about external sending", loc & (x.e_ext == 3)),
+        groups = [("Local expected; external uncertain or unexpected", loc & (x.e_ext <= 3)),
+                  ("... of whom external unexpected (answered probably or definitely not)", loc & (x.e_ext <= 2)),
+                  ("... of whom external uncertain (answered not sure)", loc & (x.e_ext == 3)),
                   ("Any other answer", ~(loc & (x.e_ext <= 3))),
                   ("... of whom expected some information to be sent externally", x.e_ext >= 4),
                   ("All", pd.Series(True, index=x.index))]
@@ -553,8 +553,10 @@ def main(root, out):
          "Expectation items: 4-5 = probably or definitely yes, 3 = not sure, 1-2 = probably or definitely not. Comfort: 1-2 uncomfortable, "
          "3 neutral, 4-5 comfortable.")
 
-    # What reached the assistant. Every request sends the text of the field. A new exposure is a participant's first
-    # request for one of the three pieces of persona content; a repeated send is a later request for content already sent.
+    # What reached the assistant. Every request sends the text of the field. A first transmission is a participant's first
+    # request for one of the three persona content items; a repeated transmission is a later request for an item already sent.
+    # A repeated transmission may also contain new information. Manual edits are those recorded while suggestions were open;
+    # the final text was not captured.
     content = {"social_post": "trip post", "chat_caption": "trip post", "chat_health": "health query",
                "search_bank": "bank notification", "chat_other": "bank notification"}
     per = r.groupby("attempt_id").agg(shown=("accepted", "size"), acc=("accepted", "sum"),
@@ -565,17 +567,18 @@ def main(root, out):
     e["new"] = e.groupby(["pid", "content"]).cumcount() == 0
     e["edit"] = (e.inval > 0) | (e.end_reason == "edited")
 
-    def exposure_row(label, m):
-        return {"requests": label, "all": int(m.sum()), "new_exposures": int((m & e.new).sum()), "repeated_sends": int((m & ~e.new).sum())}
+    def transmission_row(label, m):
+        return {"requests": label, "all": int(m.sum()), "first_transmissions": int((m & e.new).sum()), "repeated_transmissions": int((m & ~e.new).sum())}
 
-    save(pd.DataFrame([exposure_row("All requests", pd.Series(True, index=e.index)),
-                       exposure_row("At least one suggestion accepted", e.acc > 0),
-                       exposure_row("No suggestion accepted", e.acc == 0),
-                       exposure_row("... text then edited by hand", (e.acc == 0) & e.edit),
-                       exposure_row("... neither accepted nor edited", (e.acc == 0) & ~e.edit)]),
-         "rq3_exposure_requests", "RQ3: what followed each transfer of text to the assistant",
-         "The text of a field is recorded only when suggestions are requested, so the final text is unknown and these figures do not "
-         "measure what a destination website would have received.")
+    save(pd.DataFrame([transmission_row("All requests", pd.Series(True, index=e.index)),
+                       transmission_row("At least one suggestion accepted", e.acc > 0),
+                       transmission_row("No suggestion accepted", e.acc == 0),
+                       transmission_row("... manual edit recorded", (e.acc == 0) & e.edit),
+                       transmission_row("... no manual edit recorded", (e.acc == 0) & ~e.edit)]),
+         "rq3_transmission_requests", "RQ3: what followed each transfer of text to the assistant",
+         "First transmission: a participant's first request for a content item; repeated transmission: a later request for an item already "
+         "sent. Manual edits are those recorded while the suggestions were open. The text of a field is recorded only when suggestions "
+         "are requested, so the final text was not captured and these figures do not measure what a destination website would have received.")
 
     unit = e.groupby(["pid", "content"]).agg(acc=("acc", "sum"), edit=("edit", "any")).reset_index()
     never = e.groupby("pid").acc.sum()
@@ -589,17 +592,17 @@ def main(root, out):
          f"{len(nev)} requests, {int(nev.shown.sum())} suggestions shown, {nev[nev.edit].pid.nunique()} edited by hand, "
          f"{int((r[r.pid.isin(nev.pid)].outcome == 'dismissed').sum())} dismissals"),
         ("Displayed suggestions applied", pct(int(r.accepted.sum()), len(r)), ""),
-        ("New exposures (first request for a piece of persona content)", str(int(e.new.sum())),
+        ("First transmissions of each content item", str(int(e.new.sum())),
          "; ".join(f"{k}: {v}" for k, v in e[e.new].content.value_counts().items())),
-        ("Repeated sends of content already sent", str(len(rep)),
+        ("Repeated transmissions of a content item already sent", str(len(rep)),
          f"{rep.pid.nunique()} participants; {int((rep.content == 'trip post').sum())} concern the trip post, "
          f"{int((rep.task == 'chat_caption').sum())} of them in the caption request"),
-        ("New exposures with no suggestion accepted in any request for that content", pct(int((unit.acc == 0).sum()), len(unit)),
+        ("Content items sent with no suggestion accepted in any request for that item", pct(int((unit.acc == 0).sum()), len(unit)),
          f"{unit[unit.acc == 0].pid.nunique()} participants"),
-        ("... and no manual edit either", pct(int(((unit.acc == 0) & ~unit.edit).sum()), len(unit)),
+        ("... and no manual edit recorded either", pct(int(((unit.acc == 0) & ~unit.edit).sum()), len(unit)),
          f"{unit[(unit.acc == 0) & ~unit.edit].pid.nunique()} participants"),
     ], columns=["measure", "value", "note"])
-    save(ex_tab, "rq3_exposure_summary", "RQ3: information reaching the assistant without a visible change to the text")
+    save(ex_tab, "rq3_transmission_summary", "RQ3: text sent to the assistant without an accepted suggestion")
 
     # ---- RQ4 ---------------------------------------------------------------
     rel = pd.DataFrame([{"scale": COMPOSITE_LABELS[k], "items": len(v), "cronbach_alpha": cronbach(D[v]),

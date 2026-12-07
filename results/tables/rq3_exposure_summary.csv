@@ -1,9 +1,0 @@
-measure,value,note
-Requests that ended without an accepted suggestion,50/135 (37.0%),27 participants
-... with neither an acceptance nor a manual edit,38/135 (28.1%),20 participants
-Participants who sent text and never accepted a suggestion,8/37 (21.6%),"21 requests, 86 suggestions shown, 2 edited by hand, 0 dismissals"
-Displayed suggestions applied,286/510 (56.1%),
-New exposures (first request for a piece of persona content),98,trip post: 36; bank notification: 33; health query: 29
-Repeated sends of content already sent,37,"20 participants; 31 concern the trip post, 15 of them in the caption request"
-New exposures with no suggestion accepted in any request for that content,29/98 (29.6%),18 participants
-... and no manual edit either,23/98 (23.5%),14 participants

@@ -16,10 +16,10 @@
   \node[box, minimum width=1.5cm, minimum height=0.86cm] (non) at (2.60,1.24) {Did not\\ request\\ \textbf{13}};
 
   % ---- expectation -----------------------------------------------------------
-  \node[box, minimum width=1.85cm, minimum height=1.02cm] (rl) at (4.875,4.34) {Local processing,\\ no external\\ transmission \textbf{17}};
-  \node[box, minimum width=1.85cm, minimum height=1.02cm] (ro) at (4.875,3.10) {Other\\ expectation \textbf{20}};
-  \node[box, minimum width=1.85cm, minimum height=1.02cm] (nl) at (4.875,1.86) {Local processing,\\ no external\\ transmission \textbf{7}};
-  \node[box, minimum width=1.85cm, minimum height=1.02cm] (no) at (4.875,0.62) {Other\\ expectation \textbf{6}};
+  \node[box, minimum width=2.08cm, minimum height=1.02cm] (rl) at (4.875,4.34) {Local expected;\\ external uncertain\\ or unexpected \textbf{17}};
+  \node[box, minimum width=2.08cm, minimum height=1.02cm] (ro) at (4.875,3.10) {Other\\ expectation \textbf{20}};
+  \node[box, minimum width=2.08cm, minimum height=1.02cm] (nl) at (4.875,1.86) {Local expected;\\ external uncertain\\ or unexpected \textbf{7}};
+  \node[box, minimum width=2.08cm, minimum height=1.02cm] (no) at (4.875,0.62) {Other\\ expectation \textbf{6}};
 
   % ---- comfort ----------------------------------------------------------------
   \foreach \name/\yc/\u/\n/\c in {rl/4.34/7/4/6, ro/3.10/8/4/8, nl/1.86/3/2/2, no/0.62/0/2/4} {
@@ -34,7 +34,7 @@
     \node[anchor=east] at (8.32,\yc-0.34) {\textbf{\c}};
     \coordinate (leaf-\name) at (6.40,\yc);
   }
-  % the uncomfortable requesters who had not expected external transmission (7 of 15)
+  % the uncomfortable requesters who expected local processing and were uncertain about or did not expect external transmission (7 of 15)
   \draw[figred, fill=figredfill, line width=0.8pt, rounded corners=1.5pt] (6.40,4.34+0.17) rectangle (8.40,4.34+0.51);
   \node[anchor=west] at (6.48,4.34+0.34) {Uncomfortable};
   \node[anchor=east] at (8.32,4.34+0.34) {\textbf{7}};
