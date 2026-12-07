@@ -188,6 +188,15 @@ Labels the two annotators agree on; the disputed rule is excluded. Left undecide
 
 Without Apply All: the requests in which Apply All was used are removed. Both kinds: replacements labelled as preserving utility and replacements labelled as reducing or breaking it, on the labels the annotators agree on. Rates are compared within a request (requests displaying both kinds) or within a participant (participants shown both kinds).
 
+## RQ2: how the requests that displayed both kinds of replacement ended
+
+| scope                              |   requests |   participants |   all_accepted_with_apply_all |   all_accepted_individually |   none_accepted |   some_accepted |   some_preserving_kind_higher |   some_other_kind_higher |   participants_with_some_accepted |
+|:-----------------------------------|-----------:|---------------:|------------------------------:|----------------------------:|----------------:|----------------:|------------------------------:|-------------------------:|----------------------------------:|
+| All requests displaying both kinds |         41 |             27 |                            13 |                           6 |              18 |               4 |                             1 |                        3 |                                 4 |
+| Health query only                  |         28 |             26 |                            11 |                           6 |               8 |               3 |                             1 |                        2 |                                 3 |
+
+Both kinds: replacements labelled as preserving utility and replacements labelled as reducing or breaking it, on the labels the annotators agree on. All such requests were on the chatbot (health query or caption request). Some accepted: some but not all suggestions; participants_with_some_accepted counts participants with at least one such request in the scope.
+
 ## RQ2: bulk acceptance and replacements labelled as breaking utility
 
 | measure                                                                              | value          |

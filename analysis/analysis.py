@@ -450,6 +450,25 @@ def main(root, out):
          "and replacements labelled as reducing or breaking it, on the labels the annotators agree on. Rates are compared within a request "
          "(requests displaying both kinds) or within a participant (participants shown both kinds).")
 
+    # How the requests that displayed both kinds ended, for all of them and for the health query alone.
+    def both_kinds(x, scope):
+        g = by_request(x)
+        g["bulk"] = x.groupby("attempt_id").action_source.apply(lambda s_: (s_ == "apply_all").any())
+        b = g[(g.n_p > 0) & (g.n_n > 0)]
+        rp, rn = b.a_p / b.n_p, b.a_n / b.n_n
+        full, some = b.acc == b.n, (b.acc > 0) & (b.acc < b.n)
+        return {"scope": scope, "requests": len(b), "participants": b.pid.nunique(),
+                "all_accepted_with_apply_all": int((full & b.bulk).sum()), "all_accepted_individually": int((full & ~b.bulk).sum()),
+                "none_accepted": int((b.acc == 0).sum()), "some_accepted": int(some.sum()),
+                "some_preserving_kind_higher": int((some & (rp > rn)).sum()), "some_other_kind_higher": int((some & (rp < rn)).sum()),
+                "participants_with_some_accepted": b[some].pid.nunique()}
+
+    save(pd.DataFrame([both_kinds(r, "All requests displaying both kinds"), both_kinds(r[r.task == "chat_health"], "Health query only")]),
+         "rq2_both_kinds_requests", "RQ2: how the requests that displayed both kinds of replacement ended",
+         "Both kinds: replacements labelled as preserving utility and replacements labelled as reducing or breaking it, on the labels "
+         "the annotators agree on. All such requests were on the chatbot (health query or caption request). Some accepted: some but "
+         "not all suggestions; participants_with_some_accepted counts participants with at least one such request in the scope.")
+
     brk = r[r.utility == "B"]
     bp = brk.groupby("pid").accepted.agg(["size", "sum"])
     ab = split(r).groupby(["pid", "notp"]).acc.agg(["size", "sum"]).unstack(fill_value=0)
