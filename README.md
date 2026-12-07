@@ -25,8 +25,9 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Table 7 and Section 5.1 (RQ1) | `rq1_comprehension_by_exposure.csv`, `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
 | Figure 4, outcomes of suggestions | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
 | Figure 5, stated and logged control | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
-| Table 8, acceptance by utility label | `rq2_acceptance_by_utility.csv` |
-| Section 5.2, stacked bar figure of outcomes by utility label (`figures/fig_utility_outcomes`) | `rq2_outcomes_by_utility.csv` |
+| Appendix table, acceptance by utility label under each labelling and exclusion | `rq2_acceptance_by_utility.csv` |
+| Section 5.2, figure of how the 41 requests that displayed both kinds of replacement ended, overall and for the health query (`figures/fig_both_kinds_requests`) | `rq2_both_kinds_requests.csv` |
+| Outcomes of displayed suggestions by utility label | `rq2_outcomes_by_utility.csv` |
 | Table 9 and Section 5.2, acceptance at the request and participant levels, with and without bulk acceptance | `rq2_selectivity.csv`, `rq2_bulk_and_breaking.csv` |
 | Section 5.2, acceptance by destination for requests where the explanation panel was opened | `rq2_by_destination_and_panel.csv` |
 | Section 5.2, undecided suggestions and ways of exercising control other than Dismiss | `rq2_other_control.csv` |

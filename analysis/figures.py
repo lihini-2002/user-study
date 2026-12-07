@@ -133,19 +133,49 @@ def fig_outcomes(out, r):
     save(fig, out, "fig4_suggestion_outcomes")
 
 
-def fig_utility_outcomes(out, r):
-    """Outcome of displayed suggestions by utility label (labels the annotators agree on)."""
-    def counts(x):
-        acc = x[x.outcome == "accepted"]
-        return [int((acc.action_source == "individual").sum()), int((acc.action_source == "apply_all").sum()),
-                int((x.outcome == "dismissed").sum()), int((~x.outcome.isin(["accepted", "dismissed"])).sum())]
-    rows = [("Preserves utility", counts(r[r.utility == "P"])), ("Reduces or breaks utility", counts(r[r.utility.isin(["R", "B"])]))]
-    fig, ax = plt.subplots(figsize=(COL, 1.7))
-    stacked(ax, rows, [PALE_BLUE, SOLID_BLUE, SOLID_RED, PALE_GREY],
-            ["Accepted individually", "Accepted in bulk", "Dismissed", "Left undecided"], counts=True)
-    ax.set_xlabel(t("Displayed suggestions (%)"))
-    fig.subplots_adjust(left=0.335, right=0.96, top=0.93, bottom=0.50)
-    save(fig, out, "fig_utility_outcomes")
+def both_kinds_counts(r, task=None):
+    """Requests that displayed both kinds of replacement (agreed labels), by how they ended:
+    all accepted with Apply All, all accepted individually, none accepted, some accepted."""
+    if task is not None:
+        r = r[r.task == task]
+    g = r.groupby("attempt_id")
+    q = pd.DataFrame({
+        "n": g.size(), "acc": g.outcome.apply(lambda s: (s == "accepted").sum()),
+        "bulk": g.action_source.apply(lambda s: (s == "apply_all").any()),
+        "nP": g.utility.apply(lambda s: (s == "P").sum()), "nN": g.utility.apply(lambda s: s.isin(["R", "B"]).sum()),
+    })
+    q = q[(q.nP > 0) & (q.nN > 0)]
+    full = q.acc == q.n
+    return [int((full & q.bulk).sum()), int((full & ~q.bulk).sum()), int((q.acc == 0).sum()), int(((q.acc > 0) & ~full).sum())]
+
+
+def fig_both_kinds(out, r):
+    """How the requests that displayed both kinds of replacement ended, for all of them and for the health query."""
+    rows = [("All requests displaying\nboth kinds", both_kinds_counts(r)),
+            ("Health query only", both_kinds_counts(r, "chat_health"))]
+    styles = [SOLID_BLUE, PALE_BLUE, PALE_GREY, PALE_RED]
+    fig, ax = plt.subplots(figsize=(COL, 1.55))
+    for i, (lab, c) in enumerate(rows):
+        n, left = sum(c), 0
+        for j, v in enumerate(c):
+            w = 100 * v / n
+            bar(ax, i, w, left, styles[j])
+            if v:
+                label(ax, left + w / 2, i, str(v), styles[j])
+            left += w
+        two = "\n" in lab
+        ax.text(-2.5, i - (0.20 if two else 0.13), t(lab), ha="right", va="center", fontsize=FS, linespacing=1.05)
+        ax.text(-2.5, i + (0.30 if two else 0.17), f"n = {n}", ha="right", va="center", fontsize=FS_S, color=GREY)
+    ax.set_ylim(len(rows) - 0.5, -0.5)
+    ax.set_xlim(0, 100)
+    ax.set_yticks([])
+    ax.set_xticks([0, 25, 50, 75, 100])
+    clean(ax)
+    legend(ax, styles, ["Accepted all with Apply All", "Accepted all individually", "Accepted none", "Accepted some, not all"],
+           ncol=2, loc="upper center", bbox_to_anchor=(0.30, -0.50), columnspacing=1.4)
+    ax.set_xlabel(t("Requests (%)"))
+    fig.subplots_adjust(left=0.33, right=0.96, top=0.97, bottom=0.50)
+    save(fig, out, "fig_both_kinds_requests")
 
 
 def fig_stated_enacted(out, D):
@@ -243,7 +273,7 @@ if __name__ == "__main__":
     D = pd.read_csv(f"{out}/private/participant_level.csv")
     r = pd.read_csv(f"{out}/private/suggestion_level.csv")
     fig_outcomes(out, r)
-    fig_utility_outcomes(out, r)
+    fig_both_kinds(out, r)
     fig_stated_enacted(out, D)
     fig_expect_comfort(out, D)
     print("figures written to", f"{out}/figures")
