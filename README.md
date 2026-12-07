@@ -1,4 +1,4 @@
-# Artifact for "The Assistant Is a Recipient Too: How People Understand, Follow and Accept Disclosure-Time Privacy Assistance"
+# Artifact for "Human Oversight and User Expectations in Disclosure-Time Privacy Assistants: An Empirical Study"
 
 Anonymous artifact for review. It contains the study materials, the replacement coding, the analysis code, and the aggregate results behind every table and figure of the paper.
 
