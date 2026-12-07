@@ -309,20 +309,21 @@ First transmission: a participant's first request for a content item; repeated t
 
 ## RQ4: scale reliability
 
-| scale                    |   items |   cronbach_alpha |   mean |    sd |
-|:-------------------------|--------:|-----------------:|-------:|------:|
-| Data-practice comfort    |       6 |            0.891 |  3.490 | 0.775 |
-| Self-rated understanding |       5 |            0.811 |  4.324 | 0.527 |
-| Burden                   |       2 |            0.678 |  2.280 | 0.803 |
-| Experienced control      |       2 |            0.848 |  4.290 | 0.655 |
-| Adoption intent          |       3 |            0.857 |  3.527 | 0.825 |
-| Baseline privacy concern |       3 |            0.824 |  4.153 | 0.713 |
+| scale                                                        |   items |   cronbach_alpha |   mean |    sd |
+|:-------------------------------------------------------------|--------:|-----------------:|-------:|------:|
+| Data-practice comfort                                        |       4 |            0.861 |  3.365 | 0.862 |
+| Self-rated understanding                                     |       5 |            0.811 |  4.324 | 0.527 |
+| Burden                                                       |       2 |            0.678 |  2.280 | 0.803 |
+| Experienced control                                          |       2 |            0.848 |  4.290 | 0.655 |
+| Adoption intent                                              |       3 |            0.857 |  3.527 | 0.825 |
+| Baseline privacy concern                                     |       3 |            0.824 |  4.153 | 0.713 |
+| Data-practice comfort, six-item scale (sensitivity analysis) |       6 |            0.891 |  3.490 | 0.775 |
 
 ## RQ4: what goes with adoption intent (Spearman, bootstrap 95% intervals)
 
 | construct                           |   n |   rho_with_adoption_scale |   ci_low |   ci_high |   rho_with_willingness_item |   item_ci_low |   item_ci_high |   item_n |
 |:------------------------------------|----:|--------------------------:|---------:|----------:|----------------------------:|--------------:|---------------:|---------:|
-| Data-practice comfort               |  50 |                     0.710 |    0.520 |     0.839 |                       0.668 |         0.462 |          0.813 |       50 |
+| Data-practice comfort               |  50 |                     0.662 |    0.452 |     0.808 |                       0.654 |         0.448 |          0.798 |       50 |
 | Self-rated understanding            |  50 |                     0.411 |    0.181 |     0.602 |                       0.331 |         0.068 |          0.551 |       50 |
 | Burden                              |  50 |                    -0.394 |   -0.623 |    -0.113 |                      -0.347 |        -0.575 |         -0.082 |       50 |
 | Experienced control                 |  50 |                     0.080 |   -0.223 |     0.360 |                       0.083 |        -0.215 |          0.384 |       50 |
@@ -333,7 +334,21 @@ First transmission: a participant's first request for a content item; repeated t
 | Item: too much effort               |  50 |                    -0.267 |   -0.540 |     0.043 |                      -0.198 |        -0.470 |          0.095 |       50 |
 | Item: understood the risk score     |  50 |                     0.428 |    0.202 |     0.618 |                       0.387 |         0.127 |          0.602 |       50 |
 
+Data-practice comfort is the mean of the four comfort ratings. The correlations were not tested against one another.
+
 ## RQ4: adoption intent regressed on all five constructs
+
+| predictor                |   std_beta |   ci_low |   ci_high |   leave_one_out_min |   leave_one_out_max |
+|:-------------------------|-----------:|---------:|----------:|--------------------:|--------------------:|
+| Data-practice comfort    |      0.630 |    0.393 |     0.831 |               0.583 |               0.679 |
+| Self-rated understanding |      0.155 |   -0.024 |     0.351 |               0.122 |               0.186 |
+| Burden                   |     -0.261 |   -0.533 |    -0.011 |              -0.314 |              -0.199 |
+| Experienced control      |     -0.189 |   -0.412 |     0.024 |              -0.225 |              -0.138 |
+| Baseline privacy concern |      0.057 |   -0.164 |     0.262 |               0.016 |               0.100 |
+
+Ordinary least squares on standardised scale scores, n = 50, R2 = 0.57. Data-practice comfort is the mean of the four comfort ratings. Intervals are bootstrap percentile intervals.
+
+## RQ4: the same regression with the six-item comfort scale
 
 | predictor                |   std_beta |   ci_low |   ci_high |   leave_one_out_min |   leave_one_out_max |
 |:-------------------------|-----------:|---------:|----------:|--------------------:|--------------------:|
@@ -343,18 +358,18 @@ First transmission: a participant's first request for a content item; repeated t
 | Experienced control      |     -0.217 |   -0.418 |    -0.011 |              -0.252 |              -0.171 |
 | Baseline privacy concern |      0.088 |   -0.126 |     0.299 |               0.045 |               0.140 |
 
-Ordinary least squares on standardised scale scores, n = 50, R2 = 0.62. Intervals are bootstrap percentile intervals.
+n = 50, R2 = 0.62. The six-item scale adds two judgements of the access (necessary, reasonable) to the four comfort ratings.
 
 ## RQ4: comfort-adoption association under different compositions of the comfort scale
 
-| comfort_scale                                                   |   items |   cronbach_alpha |   n |   rho_with_adoption_scale |   ci_low |   ci_high |   rho_with_willingness_item |   item_ci_low |   item_ci_high |   rho_requesters_only |   std_beta_in_regression |   beta_ci_low |   beta_ci_high |   regression_r2 |
-|:----------------------------------------------------------------|--------:|-----------------:|----:|--------------------------:|---------:|----------:|----------------------------:|--------------:|---------------:|----------------------:|-------------------------:|--------------:|---------------:|----------------:|
-| Six items (scale used in the main analysis)                     |       6 |            0.891 |  50 |                     0.710 |    0.520 |     0.839 |                       0.668 |         0.462 |          0.813 |                 0.657 |                    0.700 |         0.491 |          0.886 |           0.623 |
-| Direct comfort: three specific items and overall comfort        |       4 |            0.861 |  50 |                     0.662 |    0.452 |     0.808 |                       0.654 |         0.448 |          0.798 |                 0.613 |                    0.630 |         0.393 |          0.831 |           0.568 |
-| Direct comfort: three specific items                            |       3 |            0.826 |  50 |                     0.604 |    0.369 |     0.778 |                       0.605 |         0.386 |          0.773 |                 0.544 |                    0.586 |         0.321 |          0.798 |           0.524 |
-| Access judged necessary and reasonable (the two excluded items) |       2 |            0.835 |  50 |                     0.639 |    0.419 |     0.815 |                       0.528 |         0.249 |          0.746 |                 0.606 |                    0.633 |         0.398 |          0.828 |           0.558 |
+| comfort_scale                                                                    |   items |   cronbach_alpha |   n |   rho_with_adoption_scale |   ci_low |   ci_high |   rho_with_willingness_item |   item_ci_low |   item_ci_high |   rho_requesters_only |   std_beta_in_regression |   beta_ci_low |   beta_ci_high |   regression_r2 |
+|:---------------------------------------------------------------------------------|--------:|-----------------:|----:|--------------------------:|---------:|----------:|----------------------------:|--------------:|---------------:|----------------------:|-------------------------:|--------------:|---------------:|----------------:|
+| Four comfort ratings: three specific items and overall comfort (main analysis)   |       4 |            0.861 |  50 |                     0.662 |    0.452 |     0.808 |                       0.654 |         0.448 |          0.798 |                 0.613 |                    0.630 |         0.393 |          0.831 |           0.568 |
+| Six items: the four comfort ratings, access necessary, access reasonable         |       6 |            0.891 |  50 |                     0.710 |    0.520 |     0.839 |                       0.668 |         0.462 |          0.813 |                 0.657 |                    0.700 |         0.491 |          0.886 |           0.623 |
+| Three specific comfort ratings, without overall comfort                          |       3 |            0.826 |  50 |                     0.604 |    0.369 |     0.778 |                       0.605 |         0.386 |          0.773 |                 0.544 |                    0.586 |         0.321 |          0.798 |           0.524 |
+| Access judged necessary and reasonable (the two items outside the comfort scale) |       2 |            0.835 |  50 |                     0.639 |    0.419 |     0.815 |                       0.528 |         0.249 |          0.746 |                 0.606 |                    0.633 |         0.398 |          0.828 |           0.558 |
 
-Spearman correlations with bootstrap 95% intervals. The regression replaces the six-item scale with the scale in each row and keeps the other four predictors. All ratings come from the same post-use questionnaire, after the disclosure, so the association may partly reflect a general attitude towards the assistant; it is not evidence that comfort causes adoption.
+Spearman correlations with bootstrap 95% intervals. The regression uses the scale in each row as the comfort predictor and keeps the other four predictors. The four-item scale holds only comfort ratings and is the main result; the six-item scale adds two judgements of the access. All ratings come from the same post-use questionnaire, after the disclosure, so the association may partly reflect a general attitude towards the assistant; it is not evidence that comfort causes adoption.
 
 ## RQ4: willingness by comfort with text sent to the backend
 
@@ -368,9 +383,9 @@ Spearman correlations with bootstrap 95% intervals. The regression replaces the 
 
 | group            |   n | score_item_correct   | comfortable_reading   | comfortable_backend   | expected_local   | willing       | want_recommend_i_decide   |   rho_data_comfort_adoption |
 |:-----------------|----:|:---------------------|:----------------------|:----------------------|:-----------------|:--------------|:--------------------------|----------------------------:|
-| All participants |  50 | 40/50 (80.0%)        | 37/50 (74.0%)         | 20/50 (40.0%)         | 40/50 (80.0%)    | 32/50 (64.0%) | 47/50 (94.0%)             |                       0.710 |
-| Requesters only  |  37 | 32/37 (86.5%)        | 26/37 (70.3%)         | 14/37 (37.8%)         | 29/37 (78.4%)    | 22/37 (59.5%) | 34/37 (91.9%)             |                       0.657 |
-| Never requested  |  13 | 8/13 (61.5%)         | 11/13 (84.6%)         | 6/13 (46.2%)          | 11/13 (84.6%)    | 10/13 (76.9%) | 13/13 (100.0%)            |                       0.857 |
+| All participants |  50 | 40/50 (80.0%)        | 37/50 (74.0%)         | 20/50 (40.0%)         | 40/50 (80.0%)    | 32/50 (64.0%) | 47/50 (94.0%)             |                       0.662 |
+| Requesters only  |  37 | 32/37 (86.5%)        | 26/37 (70.3%)         | 14/37 (37.8%)         | 29/37 (78.4%)    | 22/37 (59.5%) | 34/37 (91.9%)             |                       0.613 |
+| Never requested  |  13 | 8/13 (61.5%)         | 11/13 (84.6%)         | 6/13 (46.2%)          | 11/13 (84.6%)    | 10/13 (76.9%) | 13/13 (100.0%)            |                       0.817 |
 
 ## Planned tests (Spearman, bootstrap 95% interval, permutation p, Holm-adjusted)
 

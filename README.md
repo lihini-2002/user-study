@@ -8,7 +8,7 @@ Anonymous artifact for review. It contains the study materials, the replacement 
 | --- | --- |
 | `materials/` | The full survey instrument, including the three persona and task scripts, the guide shown before the tasks, and the disclosure text. |
 | `coding/` | Codebook, practice items, blank sheet and the two annotators' sheets for the replacement coding. |
-| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (the bar graphs, in the style of the paper's introductory figure; needs `pdflatex` for the exact font) and `figures_legacy.py` (the correlates figure), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
+| `analysis/` | `data.py` (loading), `analysis.py` (all tables and tests), `figures.py` (the bar graphs, in the style of the paper's introductory figure; needs `pdflatex` for the exact font), pinned `requirements.txt`, and `DATA_FORMAT.md`. |
 | `results/` | `RESULTS.md` (readable summary), `tables/` (one CSV per analysis), `figures/` (PDF and PNG; the branching figure `fig_expectation_comfort_tree` as PDF with its TikZ source, built with `standalone.tex` and `style.tex`). |
 
 ## What is not included, and why
@@ -35,8 +35,8 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Section 5.3, expectation about processing by comfort with text being sent, and the branching figure (`figures/fig_expectation_comfort_tree`) | `rq3_expectation_by_comfort.csv` |
 | Section 5.3, what reached the assistant: requests without an accepted suggestion, first transmissions of each content item, repeated transmissions | `rq3_transmission_requests.csv`, `rq3_transmission_summary.csv` |
 | Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
-| Figure 7 and Section 5.4 (RQ4) | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
-| Section 5.4, comfort-adoption association under different compositions of the comfort scale | `rq4_comfort_scale_sensitivity.csv` |
+| Section 5.4 (RQ4): correlates of adoption intent, the regression, and willingness by comfort with backend transmission. Data-practice comfort is the four comfort ratings | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
+| Appendix, comfort-adoption association under different compositions of the comfort scale, and the regression with the six-item scale | `rq4_comfort_scale_sensitivity.csv`, `rq4_adoption_regression_six_item.csv` |
 | Table 10 and Section 5.5, requesters and non-requesters | `appendix_survey_by_group.csv` |
 
 ## Running the code (with access to the data)
