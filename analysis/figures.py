@@ -133,22 +133,6 @@ def fig_outcomes(out, r):
     save(fig, out, "fig4_suggestion_outcomes")
 
 
-def fig_utility_outcomes(out, r):
-    """Outcome of displayed suggestions by utility label (labels the annotators agree on)."""
-    def counts(x):
-        acc = x[x.outcome == "accepted"]
-        return [int((acc.action_source == "individual").sum()), int((acc.action_source == "apply_all").sum()),
-                int((x.outcome == "dismissed").sum()), int((~x.outcome.isin(["accepted", "dismissed"])).sum())]
-    rows = [("Judged to preserve utility", counts(r[r.utility == "P"])),
-            ("Judged to reduce or break utility", counts(r[r.utility.isin(["R", "B"])]))]
-    fig, ax = plt.subplots(figsize=(COL, 1.7))
-    stacked(ax, rows, [PALE_BLUE, SOLID_BLUE, SOLID_RED, PALE_GREY],
-            ["Accepted individually", "Accepted in bulk", "Dismissed", "Left undecided"], counts=True)
-    ax.set_xlabel(t("Displayed suggestions (%)"))
-    fig.subplots_adjust(left=0.41, right=0.96, top=0.93, bottom=0.50)
-    save(fig, out, "fig_utility_outcomes")
-
-
 def both_kinds_counts(r, task=None):
     """Requests that displayed both kinds of replacement (agreed labels), by how they ended:
     all accepted with Apply All, all accepted individually, none accepted, some accepted."""
@@ -289,7 +273,6 @@ if __name__ == "__main__":
     D = pd.read_csv(f"{out}/private/participant_level.csv")
     r = pd.read_csv(f"{out}/private/suggestion_level.csv")
     fig_outcomes(out, r)
-    fig_utility_outcomes(out, r)
     fig_both_kinds(out, r)
     fig_stated_enacted(out, D)
     fig_expect_comfort(out, D)
