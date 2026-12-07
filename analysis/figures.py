@@ -8,8 +8,7 @@ analysis.py and writes vector PDFs and PNG previews to <output_dir>/figures.
 Style: the figures follow the introductory data-flow figure of the paper:
 Helvetica-style sans-serif text, and its three colour pairs (blue, red and
 grey, each as a dark line colour and a pale fill), with fill patterns so the
-categories also differ without colour. The correlates figure is drawn by
-figures_legacy.py. When pdflatex is installed
+categories also differ without colour. When pdflatex is installed
 the text is set by LaTeX in Nimbus Sans (package helvet), the font of that
 figure; otherwise matplotlib's own PDF writer is used with the closest
 installed sans-serif font.

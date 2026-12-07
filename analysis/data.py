@@ -33,13 +33,18 @@ SURVEY_NAMES = {
 CORRECT = {"k_under": 2, "k_anon": 3, "k_ctx": 2, "k_score": 3}
 
 COMPOSITES = {
-    "DATA": ["cf_read", "cf_backend", "cf_meta", "cf_overall", "a_reasonable", "a_necessary"],
+    # Data-practice comfort: the four comfort ratings (three specific items and overall comfort).
+    "DATA": ["cf_read", "cf_backend", "cf_meta", "cf_overall"],
     "UNDER": ["u_flag", "u_ctx", "u_score", "u_easy", "u_expl"],
     "BURDEN": ["b_interrupt", "b_effort"],
     "CONTROL": ["ct_override", "ct_choice"],
     "ADOPT": ["w_use", "w_benefit", "w_fit"],
     "CONCERN": ["c_bother", "c_twice", "c_collect"],
 }
+# Sensitivity analysis: a six-item scale that adds two judgements of the access (necessary, reasonable), which are
+# not comfort ratings (rq4_comfort_scale_sensitivity, rq4_adoption_regression_six_item).
+DATA_SIX_ITEMS = ["cf_read", "cf_backend", "cf_meta", "cf_overall", "a_reasonable", "a_necessary"]
+
 COMPOSITE_LABELS = {
     "DATA": "Data-practice comfort", "UNDER": "Self-rated understanding", "BURDEN": "Burden",
     "CONTROL": "Experienced control", "ADOPT": "Adoption intent", "CONCERN": "Baseline privacy concern",
