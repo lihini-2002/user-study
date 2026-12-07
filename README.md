@@ -33,7 +33,7 @@ Participant-level survey responses and interaction logs are not released. The lo
 | Section 5.2, undecided suggestions and ways of exercising control other than Dismiss | `rq2_other_control.csv` |
 | Figure 6 and Section 5.3 (RQ3) | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
 | Section 5.3, expectation about processing by comfort with text being sent, and the branching figure (`figures/fig_expectation_comfort_tree`) | `rq3_expectation_by_comfort.csv` |
-| Section 5.3, what reached the assistant: new exposures, repeated sends, requests without an accepted suggestion | `rq3_exposure_requests.csv`, `rq3_exposure_summary.csv` |
+| Section 5.3, what reached the assistant: requests without an accepted suggestion, first transmissions of each content item, repeated transmissions | `rq3_transmission_requests.csv`, `rq3_transmission_summary.csv` |
 | Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
 | Figure 7 and Section 5.4 (RQ4) | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
 | Section 5.4, comfort-adoption association under different compositions of the comfort scale | `rq4_comfort_scale_sensitivity.csv` |
