@@ -129,7 +129,7 @@ def fig_outcomes(out, r):
     ax.axhline(0.5, color=GREY_F, lw=LW)
     ax.set_xlabel(t("Share of displayed suggestions (%)"))
     fig.subplots_adjust(left=0.27, right=0.96, top=0.98, bottom=0.38)
-    save(fig, out, "fig4_suggestion_outcomes")
+    save(fig, out, "fig_suggestion_outcomes")
 
 
 def both_kinds_counts(r, task=None):
@@ -223,7 +223,7 @@ def fig_stated_enacted(out, D):
         ax.set_xticks([0, 10, 20, 30, 40, 50])
         ax.set_xlabel("Participants (of 50)")
         clean(ax)
-    save(fig, out, "fig5_stated_vs_enacted_control")
+    save(fig, out, "fig_stated_vs_enacted_control")
 
 
 def fig_expect_comfort(out, D):
@@ -263,7 +263,7 @@ def fig_expect_comfort(out, D):
         legend(ax, styles, levels, ncol=3, loc="lower right", bbox_to_anchor=(1.27, 1.0), columnspacing=0.8,
                handletextpad=0.4, borderaxespad=0.1)
     fig.text(0.5, 0.025, t("Share of participants (%), centred on the middle category"), ha="center", va="center", fontsize=FS)
-    save(fig, out, "fig6_expectations_and_comfort")
+    save(fig, out, "fig_expectations_and_comfort")
 
 
 if __name__ == "__main__":
