@@ -21,24 +21,24 @@ Participant-level survey responses and interaction logs are not released. The lo
 | --- | --- |
 | Section 4.4, sample description | `sample.csv`, `survey_items.csv` (baseline concern items) |
 | Table 2, replacement rules and annotator labels | `rq2_replacement_rules.csv`, `rq2_annotation_agreement.csv` |
-| Section 5.1 (RQ1) and Table 8 (Appendix F), comprehension | `rq1_comprehension_by_exposure.csv`, `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
+| Section 5.1 (RQ1) and Table 8 (Appendix G), comprehension | `rq1_comprehension_by_exposure.csv`, `rq1_comprehension.csv`, `rq1_selfreport_vs_exposure.csv` |
 | Figure 3, outcomes of suggestions (`figures/fig_suggestion_outcomes`) | `rq2_outcomes.csv`, `rq2_by_destination.csv` |
-| Figure 6 (Appendix F), stated and logged control (`figures/fig_stated_vs_enacted_control`) | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
-| Table 10 (Appendix G), acceptance by utility label under each labelling and exclusion | `rq2_acceptance_by_utility.csv` |
+| Figure 7 (Appendix G), stated and logged control (`figures/fig_stated_vs_enacted_control`) | `rq2_behaviour_types.csv`, `rq2_stated_vs_enacted.csv`, `rq2_override_reasons.csv` |
+| Table 10 (Appendix H), acceptance by utility label under each labelling and exclusion | `rq2_acceptance_by_utility.csv` |
 | Figure 4, how the 41 requests that displayed both kinds of replacement ended, overall and for the health query (`figures/fig_both_kinds_requests`) | `rq2_both_kinds_requests.csv` |
-| Table 11 (Appendix G) and Section 5.2, acceptance at the request and participant levels, with and without bulk acceptance | `rq2_selectivity.csv`, `rq2_bulk_and_breaking.csv` |
+| Table 11 (Appendix H) and Section 5.2, acceptance at the request and participant levels, with and without bulk acceptance | `rq2_selectivity.csv`, `rq2_bulk_and_breaking.csv` |
 | Section 5.2, undecided suggestions and ways of exercising control other than Dismiss | `rq2_other_control.csv` |
-| Section 5.3 (RQ3) and Figure 7 (Appendix H), expectations and comfort (`figures/fig_expectations_and_comfort`) | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
-| Figure 5 (`figures/fig_expectation_comfort_tree`) and Table 12 (Appendix H), expectation about processing by comfort with text being sent | `rq3_expectation_by_comfort.csv` |
+| Section 5.3 (RQ3) and Figure 8 (Appendix I), expectations and comfort (`figures/fig_expectations_and_comfort`) | `survey_items.csv`, `rq3_comfort_paired.csv`, `rq3_necessity_and_prior_transmission.csv` |
+| Figure 5 (`figures/fig_expectation_comfort_tree`) and Table 12 (Appendix I), expectation about processing by comfort with text being sent | `rq3_expectation_by_comfort.csv` |
 | Table 4 and Section 5.3, what reached the assistant: requests without an accepted suggestion, first transmissions of each content item, repeated transmissions | `rq3_transmission_requests.csv`, `rq3_transmission_summary.csv` |
 | Planned tests (Sections 5.1 and 5.4) | `planned_tests.csv` |
 | Section 5.4 (RQ4): correlates of adoption intent, the regression, and willingness by comfort with backend transmission. Data-practice comfort is the four comfort ratings | `rq4_adoption_correlates.csv`, `rq4_adoption_regression.csv`, `rq4_willing_by_backend_comfort.csv` |
-| Table 13 (Appendix I), scales | `rq4_scale_reliability.csv` |
-| Table 14 (Appendix I), comfort-adoption association under different compositions of the comfort scale, and the regression with the six-item scale | `rq4_comfort_scale_sensitivity.csv`, `rq4_adoption_regression_six_item.csv` |
-| Table 9 (Appendix F), requesters and non-requesters | `appendix_survey_by_group.csv` |
+| Table 13 (Appendix J), scales | `rq4_scale_reliability.csv` |
+| Table 14 (Appendix J), comfort-adoption association under different compositions of the comfort scale, and the regression with the six-item scale | `rq4_comfort_scale_sensitivity.csv`, `rq4_adoption_regression_six_item.csv` |
+| Table 9 (Appendix G), requesters and non-requesters | `appendix_survey_by_group.csv` |
 | Additional tables not reported in the paper: outcomes of displayed suggestions by utility label; acceptance by destination for requests where the explanation panel was opened | `rq2_outcomes_by_utility.csv`, `rq2_by_destination_and_panel.csv` |
 
-Tables 1, 3, 5, 6 and 7 of the paper (study tasks, a worked example, design recommendations, the comparison of tools and the codebook's worked examples) are not computed from the data. Figures 1, 2 and 8 are a diagram and screenshots.
+Tables 1, 3, 5, 6 and 7 of the paper (study tasks, a worked example, design recommendations, the comparison of tools and the codebook's worked examples) are not computed from the data. Figures 1, 2, 6 and 9 are diagrams and screenshots.
 
 ## Running the code (with access to the data)
 
